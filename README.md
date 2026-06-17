@@ -1,0 +1,1 @@
+A Fun webpage for our japan trip
