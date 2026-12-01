@@ -1,1669 +1,689 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Japan Winter WOW 2027</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nhu cầu bữa ăn healthy tại TP.HCM — Báo cáo thị trường 12/2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;800&family=Lora:ital,wght@0,500;0,600;1,500&display=swap&subset=vietnamese" rel="stylesheet">
 <style>
+:root{
+  --basil:#1E5B45; --basil-deep:#123B2D; --leaf:#5FA36B; --mint:#DCEBE1;
+  --turmeric:#E7A928; --chili:#C8463A; --ink:#17251F; --ink-soft:#4B5D55;
+  --paper:#F4F8F5; --line:#C9D8CE; --white:#FFFFFF;
+  --sans:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --serif:"Lora",Georgia,serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--basil);text-underline-offset:2px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--turmeric);outline-offset:2px;border-radius:4px}
 
-/* ═══════════════════════════════════════
-   RESET & BASE
-═══════════════════════════════════════ */
-*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-html { height: 100%; overflow: hidden; }
-body {
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
-               "Helvetica Neue", Arial, sans-serif;
-  background: #000;
-  height: 100%;
-  overflow-y: scroll;
-  overflow-x: hidden;
-  scroll-snap-type: y mandatory;
-  -webkit-overflow-scrolling: touch;
-}
+/* hero */
+.hero{background:var(--basil-deep);color:#EAF3EC;padding:56px 24px 40px}
+.hero-inner{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:40px;align-items:center}
+.hero h1{font-family:var(--serif);font-weight:600;font-size:clamp(34px,5vw,58px);line-height:1.08;margin:0 0 20px;letter-spacing:-.01em}
+.hero h1 .strike{position:relative;color:#9FB8AA;white-space:nowrap}
+.hero h1 .strike::after{content:"";position:absolute;left:-2%;right:-2%;top:54%;height:4px;background:var(--chili);transform-origin:left;animation:strike 0.9s 0.6s ease-out both}
+@keyframes strike{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media (prefers-reduced-motion: reduce){.hero h1 .strike::after{animation:none}}
+.hero p{max-width:46ch;color:#C7DACE;margin:0 0 14px}
+.hero .meta{font-size:14px;color:#8FAE9C}
+.hero-chart{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:18px 18px 10px}
+.hero-chart .cap{font-size:13px;color:#9FB8AA;margin:0 0 6px}
+.hero-legend{display:flex;gap:18px;font-size:14px;margin-bottom:4px}
+.hero-legend span{display:inline-flex;align-items:center;gap:8px}
+.hero-legend i{width:18px;height:4px;border-radius:2px;display:inline-block}
 
-/* ═══════════════════════════════════════
-   SNOW CANVAS
-═══════════════════════════════════════ */
-#snow {
-  position: fixed; inset: 0;
-  pointer-events: none; z-index: 10; opacity: 0.45;
-}
+/* chapter nav */
+.toc{position:sticky;top:0;z-index:20;background:rgba(244,248,245,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.toc ol{list-style:none;margin:0 auto;padding:0 16px;max-width:1080px;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.toc a{display:block;padding:12px 12px;font-size:14px;color:var(--ink-soft);text-decoration:none;white-space:nowrap;border-bottom:3px solid transparent}
+.toc a.on{color:var(--basil);border-bottom-color:var(--basil);font-weight:600}
 
-/* ═══════════════════════════════════════
-   TOP BAR
-═══════════════════════════════════════ */
-.topbar {
-  position: fixed; top: 0; left: 0; right: 0; z-index: 300;
-  display: flex; align-items: center; justify-content: space-between;
-  padding: max(16px, env(safe-area-inset-top)) 20px 16px;
-}
-.topbar-logo {
-  font-size: 0.72rem; font-weight: 700; letter-spacing: 3px;
-  text-transform: uppercase; color: rgba(255,255,255,0);
-  transition: color 0.4s ease; pointer-events: none; user-select: none;
-}
-.topbar-logo.show { color: rgba(255,255,255,0.85); }
-.burger {
-  width: 44px; height: 44px;
-  background: rgba(255,255,255,0.14);
-  backdrop-filter: blur(16px) saturate(180%);
-  -webkit-backdrop-filter: blur(16px) saturate(180%);
-  border: 1px solid rgba(255,255,255,0.22);
-  border-radius: 14px;
-  display: flex; flex-direction: column; align-items: center;
-  justify-content: center; gap: 5px; cursor: pointer;
-  transition: background 0.2s, transform 0.15s;
-  -webkit-tap-highlight-color: transparent;
-}
-.burger:active { background: rgba(255,255,255,0.28); transform: scale(0.95); }
-.burger span { display: block; width: 18px; height: 1.5px; background: #fff; border-radius: 2px; }
+/* chapters */
+main{max-width:1080px;margin:0 auto;padding:0 24px}
+.chapter{padding:64px 0 40px;border-bottom:1px solid var(--line)}
+.ch-num{font-family:var(--serif);font-style:italic;color:var(--leaf);font-size:18px;margin:0 0 6px}
+.chapter h2{font-family:var(--serif);font-weight:600;font-size:clamp(28px,3.6vw,40px);line-height:1.15;margin:0 0 16px;max-width:24ch}
+.lede{font-size:19px;max-width:62ch;margin:0 0 28px;color:var(--ink)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:24px}
+.panel{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:22px 22px 16px;min-width:0}
+.panel h3{font-size:17px;font-weight:600;margin:0 0 4px;line-height:1.35}
+.panel .sub{font-size:14px;color:var(--ink-soft);margin:0 0 12px}
+.chart{position:relative;width:100%;min-height:200px}
+.chart svg{display:block;width:100%;overflow:visible}
+.chart text{font-family:var(--sans);font-size:12px;fill:var(--ink-soft)}
+.chart .val{fill:var(--ink);font-weight:600}
+.chart .grid line{stroke:#E4ECE6}
+.chart .axis path,.chart .axis line{stroke:var(--line)}
+.takeaway{margin:24px 0 0;padding:18px 20px;background:var(--mint);border-radius:12px;max-width:72ch}
+.takeaway strong{display:block;color:var(--basil);margin-bottom:4px}
+.note{font-size:14px;color:var(--ink-soft);max-width:72ch}
+.sources{margin:28px 0 0;font-size:14px;color:var(--ink-soft)}
+.sources summary{cursor:pointer;font-weight:600;color:var(--ink);list-style:none;display:inline-flex;align-items:center;gap:8px}
+.sources summary::-webkit-details-marker{display:none}
+.sources summary::before{content:"+";display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--mint);color:var(--basil);font-weight:800}
+.sources[open] summary::before{content:"−"}
+.sources ul{margin:10px 0 0;padding-left:20px}
+.sources li{margin:4px 0}
 
-/* ═══════════════════════════════════════
-   SIDE DOT NAV
-═══════════════════════════════════════ */
-.dot-nav {
-  position: fixed; right: 14px; top: 50%; transform: translateY(-50%);
-  z-index: 50; display: flex; flex-direction: column; align-items: center; gap: 9px;
-}
-.dot {
-  position: relative; width: 5px; height: 5px; border-radius: 50%;
-  background: rgba(255,255,255,0.28); cursor: pointer;
-  transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
-  -webkit-tap-highlight-color: transparent;
-}
-.dot.active { background: #fff; height: 20px; border-radius: 3px; }
-.dot .dot-tip {
-  position: absolute; right: calc(100% + 10px); top: 50%; transform: translateY(-50%);
-  font-size: 0.6rem; font-weight: 600; color: rgba(255,255,255,0.82);
-  white-space: nowrap; opacity: 0; transition: opacity 0.2s;
-  pointer-events: none; letter-spacing: 0.5px;
-  background: rgba(0,0,0,0.55); backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px); padding: 3px 9px; border-radius: 20px;
-}
-.dot.active .dot-tip, .dot:hover .dot-tip { opacity: 1; }
+/* controls */
+.seg{display:inline-flex;background:var(--mint);border-radius:999px;padding:3px;gap:2px;margin:0 0 12px;flex-wrap:wrap}
+.seg button{border:0;background:transparent;font:inherit;font-size:14px;padding:6px 14px;border-radius:999px;color:var(--basil);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--basil);color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.chips button{font:inherit;font-size:13px;border:1.5px solid var(--c);background:var(--c);color:#fff;border-radius:999px;padding:4px 12px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.chips button[aria-pressed="false"]{background:transparent;color:var(--ink-soft)}
 
-/* ═══════════════════════════════════════
-   HERO SECTION
-═══════════════════════════════════════ */
-.hero {
-  scroll-snap-align: start; scroll-snap-stop: always;
-  height: 100svh; min-height: 100vh;
-  display: flex; align-items: center; justify-content: center;
-  position: relative; overflow: hidden; background: #000;
-}
-.hero-bg {
-  position: absolute; inset: 0;
-  background: url('https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=1920&q=80') center/cover no-repeat;
-  opacity: 0; transform: scale(1.12);
-  transition: opacity 1.2s ease, transform 18s ease-out;
-  will-change: opacity, transform;
-}
-.hero-bg.ready { opacity: 0.52; transform: scale(1); }
-.hero-vignette {
-  position: absolute; inset: 0;
-  background: radial-gradient(ellipse 90% 90% at 50% 50%, transparent 20%, rgba(0,0,0,0.85) 100%);
-}
-.hero-body {
-  position: relative; z-index: 2;
-  text-align: center; padding: 0 32px; max-width: 540px;
-}
-.hero-eyebrow {
-  font-size: 0.68rem; font-weight: 500; letter-spacing: 3.5px;
-  text-transform: uppercase; color: rgba(255,255,255,0.78);
-  margin-bottom: 20px; animation: fadeUp 0.9s 0.4s both;
-}
-.hero-h1 {
-  font-size: clamp(3.6rem, 15vw, 7.5rem); font-weight: 800;
-  line-height: 0.86; letter-spacing: -0.04em; color: #fff;
-  margin-bottom: 26px; animation: fadeUp 0.9s 0.6s both;
-}
-.hero-h1 em { font-style: normal; color: #ff375f; }
-.hero-sub {
-  font-size: 0.88rem; line-height: 1.7; color: rgba(255,255,255,0.72);
-  margin-bottom: 48px; animation: fadeUp 0.9s 0.8s both;
-}
-.scroll-cue {
-  display: flex; flex-direction: column; align-items: center; gap: 8px;
-  animation: fadeUp 0.9s 1.1s both;
-}
-.scroll-cue-text { font-size: 0.62rem; letter-spacing: 2.5px; text-transform: uppercase; color: rgba(255,255,255,0.60); }
-.scroll-arrow { animation: arrowBounce 2s ease-in-out infinite; }
-@keyframes arrowBounce {
-  0%,100% { transform: translateY(0); opacity: 0.55; }
-  50%      { transform: translateY(8px); opacity: 0.75; }
-}
+/* stat tiles */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:16px;margin:0 0 24px}
+.stat{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:18px}
+.stat b{display:block;font-family:var(--serif);font-weight:600;font-size:34px;line-height:1.1;color:var(--basil)}
+.stat span{font-size:14px;color:var(--ink-soft)}
 
-/* ═══════════════════════════════════════
-   SNAP SECTIONS — SHARED
-═══════════════════════════════════════ */
-.snap {
-  scroll-snap-align: start; scroll-snap-stop: always;
-  height: 100svh; min-height: 100vh; width: 100%;
-  position: relative; overflow: hidden;
-  display: flex; flex-direction: column; justify-content: flex-end;
-}
-.snap-bg {
-  position: absolute; inset: 0;
-  background-size: cover; background-position: center;
-  transform: scale(1.08);
-  transition: transform 1.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-  will-change: transform;
-}
-.snap.live .snap-bg { transform: scale(1); }
-.snap-overlay {
-  position: absolute; inset: 0;
-  background: linear-gradient(180deg,
-    rgba(0,0,0,0.06) 0%, rgba(0,0,0,0.10) 30%,
-    rgba(0,0,0,0.60) 62%, rgba(0,0,0,0.90) 100%);
-}
+/* waffle */
+.waffle{display:grid;grid-template-columns:repeat(20,1fr);gap:4px;max-width:520px}
+.waffle i{aspect-ratio:1;border-radius:3px;background:#D5E2D9;cursor:pointer}
+.waffle i.chain{background:var(--turmeric)}
+.waffle i.small{background:var(--leaf)}
+.waffle i:hover,.waffle i:focus{outline:2px solid var(--ink)}
+.wlegend{display:flex;flex-wrap:wrap;gap:16px;font-size:14px;margin-top:12px}
+.wlegend span{display:inline-flex;align-items:center;gap:6px}
+.wlegend i{width:12px;height:12px;border-radius:3px;display:inline-block}
 
-/* ═══════════════════════════════════════
-   DAY SECTION CONTENT
-═══════════════════════════════════════ */
-.day-body {
-  position: relative; z-index: 5;
-  padding: 0 26px max(48px, env(safe-area-inset-bottom));
-}
-.day-label {
-  display: flex; align-items: center; gap: 10px;
-  font-size: 0.62rem; font-weight: 700; letter-spacing: 3.5px;
-  text-transform: uppercase; color: rgba(255,255,255,0.42);
-  margin-bottom: 10px; opacity: 0; transform: translateY(14px);
-  transition: opacity 0.5s 0.05s ease, transform 0.5s 0.05s ease;
-}
-.snap.live .day-label { opacity: 1; transform: none; }
-.day-label::before {
-  content: ''; width: 22px; height: 1px;
-  background: rgba(255,255,255,0.28); flex-shrink: 0;
-}
-.day-city {
-  font-size: clamp(3.4rem, 13vw, 6rem); font-weight: 800;
-  line-height: 0.85; letter-spacing: -0.04em; color: #fff;
-  margin-bottom: 14px; opacity: 0; transform: translateY(22px);
-  transition: opacity 0.55s 0.13s ease, transform 0.55s 0.13s ease;
-}
-.snap.live .day-city { opacity: 1; transform: none; }
-.day-wow {
-  font-size: 0.9rem; color: rgba(255,255,255,0.66); line-height: 1.58;
-  margin-bottom: 18px; max-width: 420px; opacity: 0; transform: translateY(16px);
-  transition: opacity 0.55s 0.22s ease, transform 0.55s 0.22s ease;
-}
-.snap.live .day-wow { opacity: 1; transform: none; }
-.day-chips {
-  display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 28px;
-  opacity: 0; transform: translateY(14px);
-  transition: opacity 0.55s 0.3s ease, transform 0.55s 0.3s ease;
-}
-.snap.live .day-chips { opacity: 1; transform: none; }
-.chip {
-  display: inline-flex; align-items: center; gap: 5px;
-  font-size: 0.7rem; font-weight: 600; padding: 5px 13px; border-radius: 50px;
-  background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.17);
-  color: rgba(255,255,255,0.88); backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px); letter-spacing: 0.2px;
-}
-.detail-btn {
-  display: inline-flex; align-items: center; gap: 8px;
-  padding: 15px 28px; background: #fff; color: #000;
-  border: none; border-radius: 50px;
-  font-size: 0.88rem; font-weight: 700; cursor: pointer;
-  letter-spacing: -0.01em; opacity: 0; transform: translateY(14px);
-  transition: opacity 0.55s 0.38s ease, transform 0.55s 0.38s ease, background 0.18s;
-  -webkit-tap-highlight-color: transparent;
-}
-.snap.live .detail-btn { opacity: 1; transform: none; }
-.detail-btn:active { background: rgba(255,255,255,0.82); }
+/* district detail */
+.detail{margin-top:12px;padding:14px 16px;border-radius:12px;background:var(--paper);border:1px solid var(--line);font-size:15px}
+.detail b{color:var(--basil)}
+.detail .terms{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.detail .terms span{background:var(--white);border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:13px}
 
-/* ═══════════════════════════════════════
-   SHEET BACKDROP
-═══════════════════════════════════════ */
-.backdrop {
-  position: fixed; inset: 0;
-  background: rgba(0,0,0,0.5); backdrop-filter: blur(5px);
-  -webkit-backdrop-filter: blur(5px); z-index: 400;
-  opacity: 0; pointer-events: none; transition: opacity 0.3s ease;
-}
-.backdrop.open { opacity: 1; pointer-events: all; }
+/* tables */
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th,.tbl td{text-align:left;padding:8px 10px;border-bottom:1px solid #E4ECE6}
+.tbl th{color:var(--ink-soft);font-weight:500}
+.tbl td.n,.tbl th.n{text-align:right;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
 
-/* ═══════════════════════════════════════
-   BOTTOM SHEET
-═══════════════════════════════════════ */
-.sheet {
-  position: fixed; bottom: 0; left: 0; right: 0; z-index: 500;
-  background: #fff; border-radius: 24px 24px 0 0;
-  max-height: 92svh; display: flex; flex-direction: column;
-  transform: translateY(100%);
-  transition: transform 0.44s cubic-bezier(0.32, 0.72, 0, 1);
-  will-change: transform; overflow: hidden;
-  padding-bottom: env(safe-area-inset-bottom);
-}
-.sheet.open { transform: translateY(0); }
-@media (min-width: 600px) {
-  .sheet {
-    left: 50%; right: auto; width: 100%; max-width: 580px;
-    transform: translateX(-50%) translateY(100%);
-  }
-  .sheet.open { transform: translateX(-50%) translateY(0); }
-}
-.sheet-grip-row {
-  display: flex; justify-content: center; padding: 10px 20px 0;
-  cursor: grab; flex-shrink: 0; touch-action: pan-y;
-}
-.sheet-grip { width: 36px; height: 4px; background: #e2e2e7; border-radius: 2px; }
-.sheet-header {
-  padding: 12px 20px 14px; border-bottom: 1px solid #f2f2f7;
-  display: flex; align-items: flex-start; justify-content: space-between;
-  gap: 12px; flex-shrink: 0;
-}
-.sheet-badge {
-  display: inline-flex; align-items: center; gap: 5px;
-  font-size: 0.6rem; font-weight: 700; letter-spacing: 1.5px;
-  text-transform: uppercase; color: #ff375f;
-  background: rgba(255,55,95,0.08); padding: 4px 10px;
-  border-radius: 50px; margin-bottom: 7px;
-}
-.sheet-h2 { font-size: 1.4rem; font-weight: 800; color: #000; letter-spacing: -0.03em; line-height: 1.14; margin-bottom: 4px; }
-.sheet-sub { font-size: 0.76rem; color: #8e8e93; line-height: 1.4; }
-.sheet-close {
-  width: 30px; height: 30px; background: #f2f2f7; border: none; border-radius: 50%;
-  display: flex; align-items: center; justify-content: center;
-  cursor: pointer; flex-shrink: 0; margin-top: 2px;
-  transition: background 0.15s; -webkit-tap-highlight-color: transparent;
-}
-.sheet-close:active { background: #e5e5ea; }
-.sheet-scroll {
-  overflow-y: auto; -webkit-overflow-scrolling: touch;
-  padding: 4px 20px max(28px, env(safe-area-inset-bottom)); flex: 1;
-  overscroll-behavior: contain;
-}
-.sheet-scroll::-webkit-scrollbar { width: 4px; }
-.sheet-scroll::-webkit-scrollbar-thumb { background: #e0e0e0; border-radius: 2px; }
+/* ending */
+.ending{background:var(--basil);color:#EAF3EC;border-radius:20px;padding:36px 32px;margin:56px 0}
+.ending h2{color:#fff;margin-top:0}
+.ending ol{margin:0;padding-left:22px;max-width:70ch}
+.ending li{margin:0 0 14px}
+.ending li b{color:#fff}
+.ending .limits{font-size:14px;color:#BFD6C7;margin-top:20px;max-width:72ch}
+footer{max-width:1080px;margin:0 auto;padding:0 24px 48px;font-size:13px;color:var(--ink-soft)}
 
-/* ═══════════════════════════════════════
-   TIMELINE
-═══════════════════════════════════════ */
-.tl-head {
-  font-size: 0.6rem; font-weight: 700; letter-spacing: 2.5px;
-  text-transform: uppercase; color: #b0b0b8; margin: 16px 0 12px;
-}
-.timeline { position: relative; }
-.timeline::before {
-  content: ''; position: absolute; left: 19px; top: 6px; bottom: 6px;
-  width: 1px; background: #f0f0f5;
-}
-.tl-row {
-  display: flex; gap: 14px; margin-bottom: 22px;
-  align-items: flex-start; opacity: 0; transform: translateY(8px);
-}
-.tl-row.pop { animation: tlPop 0.35s ease forwards; }
-@keyframes tlPop { to { opacity: 1; transform: none; } }
-.tl-icon {
-  width: 38px; height: 38px; border-radius: 12px; background: #f5f5f7;
-  display: flex; align-items: center; justify-content: center;
-  font-size: 1.05rem; flex-shrink: 0; position: relative; z-index: 1;
-}
-.tl-right { flex: 1; min-width: 0; padding-top: 2px; }
-.tl-time { font-size: 0.62rem; font-weight: 700; color: #ff375f; letter-spacing: 0.5px; margin-bottom: 2px; font-variant-numeric: tabular-nums; }
-.tl-name { font-size: 0.94rem; font-weight: 700; color: #000; line-height: 1.28; margin-bottom: 4px; letter-spacing: -0.01em; }
-.tl-info { font-size: 0.78rem; color: #555; line-height: 1.58; }
-.tl-pill {
-  display: inline-flex; align-items: center; gap: 3px;
-  margin-top: 7px; font-size: 0.68rem; font-weight: 700;
-  padding: 3px 10px; border-radius: 50px; letter-spacing: 0.2px;
-}
-.tl-pill.cost   { color: #ff9500; background: rgba(255,149,0,0.09); }
-.tl-pill.free   { color: #34c759; background: rgba(52,199,89,0.09); }
-.tl-pill.paid   { color: #007aff; background: rgba(0,122,255,0.09); }
-.tl-pill.urgent { color: #ff375f; background: rgba(255,55,95,0.09); }
-.tl-pill.note   { color: #8e8e93; background: rgba(142,142,147,0.1); }
+/* tooltip */
+.tip{position:fixed;z-index:50;pointer-events:none;background:var(--ink);color:#fff;font-size:13px;line-height:1.45;padding:8px 11px;border-radius:8px;max-width:260px;box-shadow:0 6px 20px rgba(23,37,31,.25);opacity:0;transition:opacity .12s}
+.tip b{display:block;font-size:14px;margin-bottom:2px}
 
-/* ═══════════════════════════════════════
-   DAY TOTAL CARD
-═══════════════════════════════════════ */
-.day-total {
-  background: #f5f5f7; border-radius: 16px; padding: 16px 18px;
-  margin-top: 8px; display: flex; align-items: center;
-  justify-content: space-between; gap: 10px;
+@media (max-width:820px){
+  .hero-inner{grid-template-columns:1fr}
+  .hero{padding:40px 20px 28px}
+  main{padding:0 18px}
+  .chapter{padding:48px 0 32px}
+  .ending{padding:28px 20px}
 }
-.dt-label { font-size: 0.72rem; font-weight: 600; color: #8e8e93; }
-.dt-sub   { font-size: 0.62rem; color: #aeaeb2; margin-top: 2px; }
-.dt-val   { font-size: 1.18rem; font-weight: 800; color: #000; letter-spacing: -0.03em; white-space: nowrap; }
-.dt-per   { font-size: 0.62rem; color: #aeaeb2; text-align: right; margin-top: 2px; }
-
-/* ═══════════════════════════════════════
-   MENU DRAWER
-═══════════════════════════════════════ */
-.menu-bd {
-  position: fixed; inset: 0; z-index: 590;
-  background: rgba(0,0,0,0.4); opacity: 0; pointer-events: none; transition: opacity 0.3s;
-}
-.menu-bd.open { opacity: 1; pointer-events: all; }
-.menu-drawer {
-  position: fixed; top: 0; right: 0; bottom: 0; width: min(300px, 82vw);
-  background: rgba(14,14,18,0.97);
-  backdrop-filter: blur(24px) saturate(180%); -webkit-backdrop-filter: blur(24px) saturate(180%);
-  border-left: 1px solid rgba(255,255,255,0.07); z-index: 600;
-  transform: translateX(100%); transition: transform 0.38s cubic-bezier(0.32, 0.72, 0, 1);
-  display: flex; flex-direction: column;
-  padding: max(64px, env(safe-area-inset-top)) 24px max(32px, env(safe-area-inset-bottom));
-}
-.menu-drawer.open { transform: translateX(0); }
-.menu-title { font-size: 1.35rem; font-weight: 800; color: #fff; letter-spacing: -0.03em; margin-bottom: 6px; }
-.menu-dates { font-size: 0.65rem; letter-spacing: 2.5px; text-transform: uppercase; color: rgba(255,255,255,0.3); margin-bottom: 38px; }
-.menu-item {
-  display: flex; align-items: center; gap: 14px;
-  padding: 13px 0; border-bottom: 1px solid rgba(255,255,255,0.06);
-  cursor: pointer; color: rgba(255,255,255,0.72); font-size: 0.9rem;
-  font-weight: 600; letter-spacing: -0.01em; -webkit-tap-highlight-color: transparent; transition: color 0.15s;
-}
-.menu-item:active { color: #fff; }
-.menu-icon { width: 38px; height: 38px; border-radius: 10px; background: rgba(255,255,255,0.08); display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0; }
-.menu-chev { margin-left: auto; color: rgba(255,255,255,0.2); font-size: 0.9rem; }
-.menu-soon { margin-left: auto; font-size: 0.55rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(255,255,255,0.22); background: rgba(255,255,255,0.06); padding: 2px 8px; border-radius: 20px; }
-
-/* ═══════════════════════════════════════
-   FULL-SCREEN PANELS (Budget & Bookings)
-═══════════════════════════════════════ */
-.panel {
-  position: fixed; inset: 0; z-index: 550;
-  background: #f2f2f7; display: flex; flex-direction: column;
-  transform: translateY(100%);
-  transition: transform 0.44s cubic-bezier(0.32, 0.72, 0, 1);
-  will-change: transform; overflow: hidden;
-}
-.panel.open { transform: translateY(0); }
-
-.panel-topbar {
-  display: flex; align-items: center; justify-content: space-between;
-  padding: max(20px, env(safe-area-inset-top)) 20px 14px;
-  background: rgba(242,242,247,0.94);
-  backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
-  border-bottom: 1px solid rgba(0,0,0,0.07);
-  flex-shrink: 0;
-}
-.panel-title { font-size: 1.05rem; font-weight: 800; color: #000; letter-spacing: -0.02em; }
-.panel-close {
-  width: 30px; height: 30px; background: rgba(0,0,0,0.07); border: none;
-  border-radius: 50%; display: flex; align-items: center; justify-content: center;
-  cursor: pointer; transition: background 0.15s; -webkit-tap-highlight-color: transparent;
-  flex-shrink: 0;
-}
-.panel-close:active { background: rgba(0,0,0,0.13); }
-
-.panel-scroll {
-  overflow-y: auto; -webkit-overflow-scrolling: touch; flex: 1;
-  padding: 20px 16px max(44px, env(safe-area-inset-bottom));
-  overscroll-behavior: contain;
-}
-.panel-scroll::-webkit-scrollbar { width: 4px; }
-.panel-scroll::-webkit-scrollbar-thumb { background: #c7c7cc; border-radius: 2px; }
-
-/* ── BOOKING CARDS ── */
-.bk-section-head {
-  font-size: 0.6rem; font-weight: 700; letter-spacing: 2.5px;
-  text-transform: uppercase; color: #8e8e93; margin: 4px 0 10px 4px;
-}
-.bk-card {
-  background: #fff; border-radius: 16px; padding: 14px 16px;
-  margin-bottom: 8px; display: flex; align-items: flex-start; gap: 12px;
-}
-.bk-icon { font-size: 1.5rem; flex-shrink: 0; margin-top: 2px; }
-.bk-body { flex: 1; min-width: 0; }
-.bk-name { font-size: 0.9rem; font-weight: 700; color: #000; letter-spacing: -0.01em; line-height: 1.3; margin-bottom: 3px; }
-.bk-detail { font-size: 0.73rem; color: #555; line-height: 1.55; }
-.bk-badge {
-  display: inline-flex; align-items: center; gap: 4px;
-  font-size: 0.6rem; font-weight: 700; letter-spacing: 0.3px;
-  padding: 3px 9px; border-radius: 50px; margin-top: 6px;
-}
-.bk-badge.ok     { color: #007aff; background: rgba(0,122,255,0.09); }
-.bk-badge.urgent { color: #ff375f; background: rgba(255,55,95,0.09); }
-.bk-badge.warn   { color: #ff9500; background: rgba(255,149,0,0.09); }
-.bk-sep { height: 1px; background: transparent; margin: 14px 0 12px; }
-
-/* ── BUDGET ── */
-.budget-hero {
-  background: linear-gradient(135deg, #1c1c1e 0%, #2c2c2e 100%);
-  border-radius: 20px; padding: 22px 20px; margin-bottom: 14px; text-align: center;
-}
-.budget-hero-label { font-size: 0.6rem; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-bottom: 6px; }
-.budget-hero-val   { font-size: 2.8rem; font-weight: 800; color: #fff; letter-spacing: -0.04em; line-height: 1; }
-.budget-hero-sub   { font-size: 0.8rem; font-weight: 600; color: rgba(255,255,255,0.55); margin-top: 10px; }
-
-.budget-chart-card {
-  background: #fff; border-radius: 20px; padding: 18px 16px;
-  margin-bottom: 12px; display: flex; align-items: center; gap: 16px;
-}
-.budget-chart-wrap { position: relative; width: 110px; height: 110px; flex-shrink: 0; }
-.budget-chart-center {
-  position: absolute; inset: 0; display: flex; flex-direction: column;
-  align-items: center; justify-content: center; pointer-events: none;
-}
-.budget-chart-center-label { font-size: 0.52rem; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: #8e8e93; }
-.budget-chart-center-val   { font-size: 0.9rem; font-weight: 800; color: #000; letter-spacing: -0.03em; }
-
-.budget-legend { flex: 1; min-width: 0; }
-.budget-legend-row {
-  display: flex; align-items: center;
-  padding: 5px 0; border-bottom: 1px solid #f5f5f7;
-}
-.budget-legend-row:last-child { border-bottom: none; }
-.budget-legend-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; margin-right: 8px; }
-.budget-legend-name { font-size: 0.72rem; color: #333; flex: 1; }
-.budget-legend-val  { font-size: 0.76rem; font-weight: 700; color: #000; white-space: nowrap; }
-
-.budget-cat-card {
-  background: #fff; border-radius: 16px; padding: 14px 16px;
-  margin-bottom: 8px;
-}
-.budget-cat-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 7px; }
-.budget-cat-name { font-size: 0.88rem; font-weight: 700; color: #000; }
-.budget-cat-val  { font-size: 0.88rem; font-weight: 800; color: #000; letter-spacing: -0.02em; }
-.budget-cat-bar  { height: 5px; background: #f0f0f5; border-radius: 3px; overflow: hidden; margin-bottom: 4px; }
-.budget-cat-fill { height: 100%; border-radius: 3px; transition: width 0.8s cubic-bezier(0.25,0.46,0.45,0.94); }
-.budget-cat-sub  { font-size: 0.68rem; color: #8e8e93; }
-
-.budget-day-card  { background: #fff; border-radius: 16px; overflow: hidden; margin-bottom: 8px; }
-.budget-day-row   { display: flex; align-items: center; justify-content: space-between; padding: 11px 16px; border-bottom: 1px solid #f5f5f7; }
-.budget-day-row:last-child { border-bottom: none; }
-.budget-day-left  {}
-.budget-day-name  { font-size: 0.82rem; font-weight: 600; color: #000; }
-.budget-day-note  { font-size: 0.65rem; color: #8e8e93; margin-top: 1px; }
-.budget-day-right { text-align: right; flex-shrink: 0; }
-.budget-day-cost  { font-size: 0.85rem; font-weight: 700; color: #000; }
-.budget-day-per   { font-size: 0.62rem; color: #aeaeb2; margin-top: 1px; }
-
-.budget-fx { text-align: center; font-size: 0.66rem; color: #aeaeb2; padding: 14px 0 4px; letter-spacing: 0.2px; }
-
-/* ── CREDIT ── */
-.site-credit {
-  font-size: 0.56rem; letter-spacing: 2.5px; text-transform: uppercase;
-  color: rgba(255,255,255,0.28); margin-top: 18px;
-}
-.menu-credit {
-  margin-top: auto; padding-top: 28px;
-  font-size: 0.6rem; letter-spacing: 1.5px; text-transform: uppercase;
-  color: rgba(255,255,255,0.22);
-}
-
-/* ═══════════════════════════════════════
-   ANIMATIONS
-═══════════════════════════════════════ */
-@keyframes fadeUp {
-  from { opacity: 0; transform: translateY(22px); }
-  to   { opacity: 1; transform: none; }
-}
-
 </style>
 </head>
 <body>
 
-<canvas id="snow"></canvas>
+<header class="hero">
+  <div class="hero-inner">
+    <div>
+      <h1>Người Sài Gòn không còn tìm <span class="strike">“eat clean”</span>. Họ tìm “healthy”.</h1>
+      <p>Lượt tìm kiếm cụm từ “eat clean” tại TP.HCM đã giảm hơn 80% kể từ năm 2022. Nhưng nhu cầu ăn lành mạnh không biến mất: nó chuyển sang “healthy”, salad và giao hàng tận nơi.</p>
+      <p>Báo cáo này đi qua 5 câu hỏi: người ta tìm gì, ai đang bán, bán ở đâu, giá bao nhiêu, và thị trường lớn cỡ nào.</p>
+      <p class="meta">Dữ liệu thu thập ngày 01/12/2026 từ Google Trends, ShopeeFood, GrabFood, Foody.vn và các báo cáo đã công bố.</p>
+    </div>
+    <div class="hero-chart">
+      <div class="hero-legend"><span><i style="background:var(--chili)"></i>eat clean</span><span><i style="background:var(--turmeric)"></i>healthy</span><span><i style="background:#8FD19E"></i>salad</span></div>
+      <div class="chart" id="hero-chart" style="min-height:240px"></div>
+      <p class="cap">Mức độ quan tâm trung bình theo năm trên Google tại TP.HCM (thang 0–100). Năm 2026 tính đến hết tháng 11.</p>
+    </div>
+  </div>
+</header>
 
-<div class="topbar">
-  <div class="topbar-logo" id="topbar-logo">Japan Winter WOW</div>
-  <button class="burger" onclick="openMenu()" aria-label="Menu">
-    <span></span><span></span><span></span>
-  </button>
-</div>
-
-<nav class="dot-nav" id="dot-nav" aria-label="Điều hướng">
-  <div class="dot active" data-idx="0"  onclick="goTo(0)"><span class="dot-tip">Tổng Quan</span></div>
-  <div class="dot"        data-idx="1"  onclick="goTo(1)"><span class="dot-tip">Ngày 1 · Tokyo</span></div>
-  <div class="dot"        data-idx="2"  onclick="goTo(2)"><span class="dot-tip">Ngày 2 · Shibuya</span></div>
-  <div class="dot"        data-idx="3"  onclick="goTo(3)"><span class="dot-tip">Ngày 3 · Kyoto</span></div>
-  <div class="dot"        data-idx="4"  onclick="goTo(4)"><span class="dot-tip">Ngày 4 · Kinosaki</span></div>
-  <div class="dot"        data-idx="5"  onclick="goTo(5)"><span class="dot-tip">Ngày 5 · Onsen</span></div>
-  <div class="dot"        data-idx="6"  onclick="goTo(6)"><span class="dot-tip">Ngày 6 · Osaka</span></div>
-  <div class="dot"        data-idx="7"  onclick="goTo(7)"><span class="dot-tip">Ngày 7 · USJ</span></div>
-  <div class="dot"        data-idx="8"  onclick="goTo(8)"><span class="dot-tip">Ngày 8 · Nara</span></div>
-  <div class="dot"        data-idx="9"  onclick="goTo(9)"><span class="dot-tip">Ngày 9 · Kansai</span></div>
-  <div class="dot"        data-idx="10" onclick="goTo(10)"><span class="dot-tip">Ngày 10 · Bay Về</span></div>
+<nav class="toc" aria-label="Các chương">
+  <ol>
+    <li><a href="#ch1">1. Người ta tìm gì</a></li>
+    <li><a href="#ch2">2. Ai đang bán</a></li>
+    <li><a href="#ch3">3. Bán ở đâu</a></li>
+    <li><a href="#ch4">4. Giá bao nhiêu</a></li>
+    <li><a href="#ch5">5. Thị trường lớn cỡ nào</a></li>
+    <li><a href="#ket-luan">Kết luận</a></li>
+  </ol>
 </nav>
 
-<!-- S0 HERO -->
-<section class="hero" id="s0" data-idx="0">
-  <div class="hero-bg" id="hero-bg"></div>
-  <div class="hero-vignette"></div>
-  <div class="hero-body">
-    <p class="hero-eyebrow">15 – 24 Tháng 1, 2027 · 10 Ngày · 10 Người</p>
-    <h1 class="hero-h1">Japan<br><em>Winter</em><br>WOW</h1>
-    <p class="hero-sub">Tokyo · Kinosaki Onsen · Nara · Osaka<br>Narita ✈ Kansai · Vietnam Airlines</p>
-    <div class="scroll-cue">
-      <span class="scroll-cue-text">Vuốt để bắt đầu</span>
-      <svg class="scroll-arrow" width="18" height="18" viewBox="0 0 18 18" fill="none">
-        <path d="M9 3.5v11M4 10l5 5 5-5" stroke="rgba(255,255,255,0.68)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
+<main>
+
+<!-- CHƯƠNG 1 -->
+<section class="chapter" id="ch1">
+  <p class="ch-num">Chương 1</p>
+  <h2>Cái tên “eat clean” đang lỗi thời, nhưng nhu cầu ăn lành mạnh thì đang tăng</h2>
+  <p class="lede">Năm 2022, “eat clean” là xu hướng. Đến 2026, mức quan tâm chỉ còn khoảng 1/5 so với đỉnh. Trong khi đó, “healthy” tăng 42% và “salad” tăng 55% so với năm 2025. Người mua vẫn muốn ăn lành mạnh, họ chỉ dùng từ khác.</p>
+
+  <div class="grid2">
+    <div class="panel">
+      <h3>5 từ khoá về ăn uống lành mạnh, 2021–2026</h3>
+      <p class="sub">Bấm vào từng từ khoá để bật/tắt. Di chuột hoặc chạm vào biểu đồ để xem số liệu.</p>
+      <div class="chips" id="terms-chips"></div>
+      <div class="chart" id="terms-chart" style="min-height:260px"></div>
+    </div>
+    <div class="panel">
+      <h3>Riêng “eat clean”, theo từng tháng</h3>
+      <p class="sub">Đỉnh vào tháng 6/2022, sau đó giảm đều. Thang 0–100 trong một phép so sánh riêng.</p>
+      <div class="chart" id="monthly-chart" style="min-height:260px"></div>
     </div>
   </div>
+
+  <div class="grid2" style="margin-top:24px">
+    <div class="panel">
+      <h3>Người dùng gõ gì quanh các từ khoá này</h3>
+      <p class="sub">Các truy vấn liên quan hàng đầu và tăng nhanh nhất trên Google tại TP.HCM, 5 năm qua.</p>
+      <table class="tbl">
+        <thead><tr><th>Từ khoá gốc</th><th>Người dùng tìm thêm</th><th>Ý nghĩa</th></tr></thead>
+        <tbody>
+          <tr><td>eat clean</td><td>“eat clean là gì”, “eat clean thực đơn”, “eat clean giảm cân”</td><td>Vẫn đang tìm hiểu, chưa phải khách quen</td></tr>
+          <tr><td>eat clean</td><td>“đồ ăn eat clean” tăng 50%</td><td>Bắt đầu muốn mua đồ làm sẵn</td></tr>
+          <tr><td>salad</td><td>“salad near me” (top 3); mọi truy vấn tăng đột biến đều là “… near me”</td><td>Muốn đặt giao ngay gần nhà</td></tr>
+          <tr><td>giảm cân</td><td>Vẫn là chủ đề lớn nhất nhưng giảm mỗi năm</td><td>Động lực “giảm cân” đang nhường chỗ cho “sống khoẻ”</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="panel">
+      <h3>TP.HCM so với các thành phố khác</h3>
+      <p class="sub">12 tháng qua. Tỉnh/thành có tỉ lệ tìm kiếm cao nhất = 100.</p>
+      <div class="seg" role="group" aria-label="Chọn từ khoá"><button aria-pressed="true" data-k="healthy">healthy</button><button aria-pressed="false" data-k="salad">salad</button></div>
+      <div class="chart" id="cities-chart" style="min-height:120px"></div>
+      <p class="note">TP.HCM đứng sau Đà Nẵng và Hà Nội về tỉ lệ, nhưng với hơn 9 triệu dân, đây vẫn là thị trường lớn nhất về số người.</p>
+    </div>
+  </div>
+
+  <div class="takeaway"><strong>Điều này có nghĩa là</strong>Đừng đặt tên sản phẩm xoay quanh “eat clean”. Dùng những từ người mua đang gõ: “healthy”, “salad”, “gạo lứt”, “giàu đạm”, và đảm bảo họ đặt được hàng qua ứng dụng giao đồ ăn gần nhà.</div>
+
+  <details class="sources">
+    <summary>Nguồn của chương 1</summary>
+    <ul>
+      <li>Google Trends, TP.HCM, 5 năm: eat clean, healthy, salad, keto, giảm cân — <a href="https://trends.google.com/trends/explore?date=today%205-y&geo=VN-SG&q=eat%20clean,healthy,salad,keto,gi%E1%BA%A3m%20c%C3%A2n&hl=vi" target="_blank" rel="noopener">trends.google.com</a></li>
+      <li>Google Trends, TP.HCM, 5 năm: eat clean, cơm healthy, đồ ăn healthy, cơm eat clean — <a href="https://trends.google.com/trends/explore?date=today%205-y&geo=VN-SG&q=eat%20clean,c%C6%A1m%20healthy,%C4%91%E1%BB%93%20%C4%83n%20healthy,c%C6%A1m%20eat%20clean&hl=vi" target="_blank" rel="noopener">trends.google.com</a></li>
+      <li>Google Trends, Việt Nam theo tỉnh/thành, 12 tháng: healthy, salad — <a href="https://trends.google.com/trends/explore?date=today%2012-m&geo=VN&q=healthy,salad&hl=vi" target="_blank" rel="noopener">trends.google.com</a></li>
+      <li>Dân số TP.HCM (Tổng điều tra 2019): 8.993.082 người — <a href="https://en.wikipedia.org/wiki/Ho_Chi_Minh_City" target="_blank" rel="noopener">Wikipedia</a></li>
+    </ul>
+  </details>
 </section>
 
-<!-- S1 DAY 1 · TOKYO -->
-<section class="snap" id="s1" data-idx="1">
-  <div class="snap-bg" style="background-color:#0a1628;background-image:url('https://images.unsplash.com/photo-1528360983277-13d401cdc186?w=1920&q=80')"></div>
-  <div class="snap-overlay"></div>
-  <div class="day-body">
-    <div class="day-label">Ngày 1 · Thứ 6, 15 Tháng 1, 2027</div>
-    <h2 class="day-city">TOKYO</h2>
-    <p class="day-wow">✨ Sushi tươi ngay khi xuống máy bay — rồi đền cổ nhất Tokyo trước khi nhận phòng</p>
-    <div class="day-chips">
-      <span class="chip">✈️ Đến Narita</span>
-      <span class="chip">🍣 Tsukiji</span>
-      <span class="chip">⛩️ Senso-ji</span>
-      <span class="chip">🏮 Omoide Yokocho</span>
-      <span class="chip">🏠 Shinjuku</span>
+<!-- CHƯƠNG 2 -->
+<section class="chapter" id="ch2">
+  <p class="ch-num">Chương 2</p>
+  <h2>Đã có hàng trăm quán, nhưng gần như không ai chiếm lĩnh thị trường</h2>
+  <p class="lede">Trên ShopeeFood, chỉ riêng từ khoá “eat clean” đã trả về 157 quán tại TP.HCM. Cộng thêm “healthy”, “salad” và “gạo lứt”, con số là 534 quán khác nhau. Chuỗi lớn nhất, Mr.Eco, chỉ có 16 điểm, khoảng 10%. Phần còn lại là các bếp nhỏ độc lập.</p>
+
+  <div class="grid2">
+    <div class="panel">
+      <h3>Số quán theo từng từ khoá trên ShopeeFood</h3>
+      <p class="sub">ShopeeFood chỉ hiển thị tối đa 200 kết quả, nên “200+” nghĩa là ít nhất 200 quán.</p>
+      <div class="chart" id="keywords-chart"></div>
+      <p class="note">So sánh: “trà sữa” cũng chạm mức 200+, “cơm tấm” có 193 kết quả. Keto (43) và low carb (9) vẫn còn rất ít người bán.</p>
     </div>
-    <button class="detail-btn" onclick="openSheet(1)">
-      <svg width="15" height="15" viewBox="0 0 15 15" fill="none">
-        <path d="M7.5 2.5v10M3 9l4.5 4.5L12 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-      Xem Chi Tiết
-    </button>
+    <div class="panel">
+      <h3>157 quán “eat clean”, mỗi ô là một quán</h3>
+      <p class="sub">Di chuột hoặc chạm vào ô để xem tên thương hiệu.</p>
+      <div class="waffle" id="waffle" role="img" aria-label="157 quán eat clean: Mr.Eco 16 quán, 7 thương hiệu nhỏ có 2 đến 4 quán, 124 quán độc lập"></div>
+      <div class="wlegend">
+        <span><i style="background:var(--turmeric)"></i>Mr.Eco (16)</span>
+        <span><i style="background:var(--leaf)"></i>Thương hiệu có 2–4 quán (17)</span>
+        <span><i style="background:#D5E2D9"></i>Quán độc lập (124)</span>
+      </div>
+    </div>
   </div>
+
+  <div class="takeaway"><strong>Điều này có nghĩa là</strong>Thị trường đông người bán nhưng phân mảnh. Chưa có thương hiệu nào được nhớ đến như “quán healthy của Sài Gòn”, vẫn còn chỗ cho một thương hiệu đóng gói tốt, chất lượng đồng đều.</div>
+
+  <details class="sources">
+    <summary>Nguồn của chương 2</summary>
+    <ul>
+      <li>ShopeeFood, tìm kiếm tại TP.HCM, ngày 01/12/2026: <a href="https://shopeefood.vn/ho-chi-minh/danh-sach-dia-diem-giao-tan-noi?q=eat%20clean" target="_blank" rel="noopener">“eat clean”</a>, <a href="https://shopeefood.vn/ho-chi-minh/danh-sach-dia-diem-giao-tan-noi?q=healthy" target="_blank" rel="noopener">“healthy”</a>, <a href="https://shopeefood.vn/ho-chi-minh/danh-sach-dia-diem-giao-tan-noi?q=salad" target="_blank" rel="noopener">“salad”</a>, <a href="https://shopeefood.vn/ho-chi-minh/danh-sach-dia-diem-giao-tan-noi?q=g%E1%BA%A1o%20l%E1%BB%A9t" target="_blank" rel="noopener">“gạo lứt”</a>, cùng các từ khoá giảm cân, ức gà, poke, keto, low carb, trà sữa, cơm tấm</li>
+      <li>Thương hiệu được nhóm theo phần tên quán trước dấu “ - ”</li>
+    </ul>
+  </details>
 </section>
 
-<!-- S2 DAY 2 · SHIBUYA -->
-<section class="snap" id="s2" data-idx="2">
-  <div class="snap-bg" style="background-color:#100820;background-image:url('https://images.unsplash.com/photo-1542051841857-5f90071e7989?w=1920&q=80')"></div>
-  <div class="snap-overlay"></div>
-  <div class="day-body">
-    <div class="day-label">Ngày 2 · Thứ 7, 16 Tháng 1, 2027</div>
-    <h2 class="day-city">SHIBUYA</h2>
-    <p class="day-wow">🌈 Crepes cầu vồng Harajuku → Shibuya Sky rooftop 230m → 500,000 người đổ xuống Scramble</p>
-    <div class="day-chips">
-      <span class="chip">🌳 Shinjuku Gyoen</span>
-      <span class="chip">⛩️ Meiji Jingu</span>
-      <span class="chip">🌈 Harajuku</span>
-      <span class="chip">🗼 Shibuya Sky</span>
-      <span class="chip">🌃 Scramble</span>
+<!-- CHƯƠNG 3 -->
+<section class="chapter" id="ch3">
+  <p class="ch-num">Chương 3</p>
+  <h2>Quán healthy dồn về trung tâm, trong khi các quận đông dân nhất còn bỏ ngỏ</h2>
+  <p class="lede">Quận 1 có 45,6 quán healthy trên mỗi 100.000 dân. Bình Tân, quận đông dân nhất với gần 800.000 người, chỉ có 1,4. Google không chia dữ liệu tìm kiếm theo quận, nên chúng tôi đo bằng địa chỉ của 534 quán trên ShopeeFood so với dân số từng quận.</p>
+
+  <div class="panel">
+    <h3>Dân số và mật độ quán healthy theo quận</h3>
+    <p class="sub">Mỗi chấm là một quận, độ lớn chấm thể hiện số quán. Góc dưới bên phải là các quận đông dân nhưng ít quán. Chạm vào chấm để xem chi tiết.</p>
+    <div class="seg" role="group" aria-label="Chọn cách xem">
+      <button aria-pressed="true" data-v="scatter">Bản đồ cơ hội</button>
+      <button aria-pressed="false" data-v="density">Quán / 100.000 dân</button>
+      <button aria-pressed="false" data-v="count">Tổng số quán</button>
     </div>
-    <button class="detail-btn" onclick="openSheet(2)">
-      <svg width="15" height="15" viewBox="0 0 15 15" fill="none">
-        <path d="M7.5 2.5v10M3 9l4.5 4.5L12 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-      Xem Chi Tiết
-    </button>
+    <div class="chart" id="district-chart" style="min-height:360px"></div>
+    <div class="detail" id="district-detail" aria-live="polite">Chạm vào một quận để xem số quán theo từng từ khoá.</div>
   </div>
+
+  <div class="grid2" style="margin-top:24px">
+    <div class="panel">
+      <h3>Ba nhóm quận</h3>
+      <table class="tbl">
+        <thead><tr><th>Nhóm</th><th>Quận</th><th class="n">Quán / 100.000 dân</th></tr></thead>
+        <tbody>
+          <tr><td><b style="color:var(--chili)">Cạnh tranh gay gắt</b></td><td>Quận 1, Quận 3, Phú Nhuận, Quận 10, Bình Thạnh</td><td class="n">12–46</td></tr>
+          <tr><td><b style="color:var(--turmeric)">Vùng giữa</b></td><td>Gò Vấp, Tân Phú, Tân Bình, Thủ Đức, Quận 7</td><td class="n">5–11</td></tr>
+          <tr><td><b style="color:var(--basil)">Còn bỏ ngỏ</b></td><td>Bình Tân, Quận 12, Quận 8, Bình Chánh, Hóc Môn</td><td class="n">dưới 3</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="panel">
+      <h3>Đánh giá của khách hàng: quá ít để so sánh giữa các quận</h3>
+      <p class="sub">Trong 170 quán healthy tìm thấy trên Foody.vn, chỉ 22 quán có đánh giá.</p>
+      <div class="stats" style="grid-template-columns:repeat(3,1fr);margin-bottom:12px">
+        <div class="stat"><b>13%</b><span>quán có đánh giá</span></div>
+        <div class="stat"><b>623</b><span>lượt đánh giá</span></div>
+        <div class="stat"><b>8,96</b><span>điểm trung bình /10</span></div>
+      </div>
+      <p class="note">Đa số là bếp mới, chỉ bán online, nên khách chấm điểm ngay trong ứng dụng giao hàng thay vì trên Foody. Điểm cao cho thấy người đã mua khá hài lòng. Riêng Tân Bình, gần hết lượt đánh giá đến từ một quán (Nem Nướng D’ran, 284 lượt, 9,7 điểm).</p>
+    </div>
+  </div>
+
+  <div class="takeaway"><strong>Điều này có nghĩa là</strong>Các quận trung tâm có sẵn khách nhưng cạnh tranh dày đặc. Các quận đông dân như Bình Tân, Quận 12, Quận 8 gần như chưa có ai bán. Đó có thể là nhu cầu chưa được đáp ứng, hoặc là khả năng chi tiêu thấp hơn. Cách rẻ nhất để biết: thử một bếp chỉ giao hàng trong vài tháng.</div>
+
+  <details class="sources">
+    <summary>Nguồn của chương 3</summary>
+    <ul>
+      <li>ShopeeFood, tìm kiếm tại TP.HCM ngày 01/12/2026 với 4 từ khoá: eat clean, healthy, salad, gạo lứt. Mỗi quán chỉ đếm một lần, theo quận ghi trong địa chỉ — <a href="https://shopeefood.vn/ho-chi-minh/danh-sach-dia-diem-giao-tan-noi?q=healthy" target="_blank" rel="noopener">shopeefood.vn</a></li>
+      <li>Dân số các quận/huyện theo Tổng điều tra dân số 2019 (tổng hợp bởi Rever) — <a href="https://blog.rever.vn/chi-tiet-dien-tich-dan-so-so-phuong-xa-cua-22-don-vi-hanh-chinh-tphcm-sau-sap-nhap" target="_blank" rel="noopener">blog.rever.vn</a></li>
+      <li>Foody.vn, tìm kiếm tại TP.HCM: eat clean, healthy, salad, gạo lứt — <a href="https://www.foody.vn/ho-chi-minh/dia-diem?q=eat+clean" target="_blank" rel="noopener">foody.vn</a></li>
+      <li>Ghi chú: dùng tên quận cũ như trong địa chỉ quán. Thủ Đức gồm cả Quận 2 và Quận 9 cũ.</li>
+    </ul>
+  </details>
 </section>
 
-<!-- S3 DAY 3 · KYOTO -->
-<section class="snap" id="s3" data-idx="3">
-  <div class="snap-bg" style="background-color:#0a150a;background-image:url('https://images.unsplash.com/photo-1536098561742-ca998e48cbcc?w=1920&q=80')"></div>
-  <div class="snap-overlay"></div>
-  <div class="day-body">
-    <div class="day-label">Ngày 3 · Chủ Nhật, 17 Tháng 1, 2027</div>
-    <h2 class="day-city">KYOTO</h2>
-    <p class="day-wow">🚅 Nhìn Núi Phú Sĩ từ Shinkansen → rừng tre 100m cao vút → xe kéo Ebisuya hoàng hôn</p>
-    <div class="day-chips">
-      <span class="chip">🚅 Shinkansen</span>
-      <span class="chip">🗻 Núi Phú Sĩ</span>
-      <span class="chip">🎋 Arashiyama</span>
-      <span class="chip">🛺 Rickshaw</span>
-      <span class="chip">🍜 Kyoto Station</span>
-    </div>
-    <button class="detail-btn" onclick="openSheet(3)">
-      <svg width="15" height="15" viewBox="0 0 15 15" fill="none">
-        <path d="M7.5 2.5v10M3 9l4.5 4.5L12 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-      Xem Chi Tiết
-    </button>
+<!-- CHƯƠNG 4 -->
+<section class="chapter" id="ch4">
+  <p class="ch-num">Chương 4</p>
+  <h2>Một bữa healthy có giá từ 39.000đ đến hơn 165.000đ</h2>
+  <p class="lede">Giá trải dài theo bốn mức rõ ràng: bữa trưa bình dân, hộp cơm healthy hằng ngày, thương hiệu cao cấp, và poke bowl. Mức giữa, khoảng 50.000–110.000đ, là nơi tập trung nhiều món nhất.</p>
+
+  <div class="panel">
+    <h3>Thang giá bữa ăn healthy tại TP.HCM</h3>
+    <p class="sub">Chạm vào từng mốc để xem nguồn.</p>
+    <div class="chart" id="ladder-chart" style="min-height:185px"></div>
   </div>
+
+  <div class="grid2" style="margin-top:24px">
+    <div class="panel">
+      <h3>Thực đơn Green Monkey Saigon theo mức giá</h3>
+      <p class="sub">101 món trên GrabFood, đánh giá 4,9 sao. Một thương hiệu healthy cao cấp tại TP.HCM. Giá trung vị: 85.000đ.</p>
+      <div class="chart" id="price-chart"></div>
+    </div>
+    <div class="panel">
+      <h3>Vì sao chỉ có ít mốc giá?</h3>
+      <p class="note" style="margin:0">ShopeeFood ẩn thực đơn trên phiên bản web, còn GrabFood bắt đăng nhập mới cho chọn địa chỉ ở TP.HCM. Vì vậy giá được lấy từ các trang cửa hàng GrabFood công khai và bài báo. Để có bức tranh đầy đủ hơn, bước tiếp theo nên là ghi lại giá 20–30 quán trực tiếp trong ứng dụng.</p>
+    </div>
+  </div>
+
+  <div class="takeaway"><strong>Điều này có nghĩa là</strong>Một hộp cơm healthy làm sẵn ở mức 60.000–80.000đ sẽ cạnh tranh trực tiếp với số đông. Muốn định giá trên 100.000đ cần lý do rõ ràng: nguyên liệu nhập, khẩu phần lớn, hoặc thương hiệu mạnh.</div>
+
+  <details class="sources">
+    <summary>Nguồn của chương 4</summary>
+    <ul>
+      <li>Bộ sưu tập “Một Người Ăn” của GrabFood: đơn 39.000đ gồm món tối đa 33.000đ và phí 6.000đ — <a href="https://www.grab.com/vn/campaign/gioi-thieu-bo-suu-tap-grabfood-mot-nguoi-an/" target="_blank" rel="noopener">grab.com</a></li>
+      <li>Thực đơn Green Monkey Saigon trên GrabFood, ngày 01/12/2026 — <a href="https://food.grab.com/vn/en/restaurant/green-monkey-saigon-delivery/5-C25DPA4XCBBHJE" target="_blank" rel="noopener">food.grab.com</a></li>
+      <li>Giá poke tại Let’s Poke, Quận 1: khoảng 165.000đ chưa gồm phí giao — <a href="https://znews.vn/3-dia-chi-dat-do-an-trua-eat-clean-o-tphcm-post1278859.html" target="_blank" rel="noopener">Znews</a></li>
+    </ul>
+  </details>
 </section>
 
-<!-- S4 DAY 4 · KINOSAKI -->
-<section class="snap" id="s4" data-idx="4">
-  <div class="snap-bg" style="background-color:#1a0c04;background-image:url('https://images.unsplash.com/photo-1545569341-9eb8b30979d9?w=1920&q=80')"></div>
-  <div class="snap-overlay"></div>
-  <div class="day-body">
-    <div class="day-label">Ngày 4 · Thứ 2, 18 Tháng 1, 2027</div>
-    <h2 class="day-city">KINOSAKI</h2>
-    <p class="day-wow">♨️ Bước ra ga, mặc yukata, đi dép geta — thị trấn đèn lồng bên suối nước nóng dưới tuyết</p>
-    <div class="day-chips">
-      <span class="chip">🚅 Tàu Kinosaki</span>
-      <span class="chip">🦀 Cua Kaiseki</span>
-      <span class="chip">🏯 Onishiya Ryokan</span>
-      <span class="chip">🚡 Cáp Treo Daishi</span>
-      <span class="chip">🛁 Sotoyu</span>
-    </div>
-    <button class="detail-btn" onclick="openSheet(4)">
-      <svg width="15" height="15" viewBox="0 0 15 15" fill="none">
-        <path d="M7.5 2.5v10M3 9l4.5 4.5L12 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-      Xem Chi Tiết
-    </button>
+<!-- CHƯƠNG 5 -->
+<section class="chapter" id="ch5">
+  <p class="ch-num">Chương 5</p>
+  <h2>Người Việt chi 2,1 tỷ USD cho giao đồ ăn, và con số vẫn tăng</h2>
+  <p class="lede">Thị trường giao đồ ăn qua ứng dụng tăng 19% trong năm 2025. Hai ứng dụng chia đều thị trường, nhưng tại TP.HCM GrabFood dẫn đầu, và đó cũng là ứng dụng mà khách lớn tuổi, thích bữa ăn đầy đủ và món healthy, hay dùng.</p>
+
+  <div class="stats">
+    <div class="stat"><b>2,1 tỷ USD</b><span>chi tiêu giao đồ ăn qua ứng dụng tại Việt Nam năm 2025</span></div>
+    <div class="stat"><b>+19%</b><span>tăng so với năm 2024</span></div>
+    <div class="stat"><b>65%</b><span>cư dân Hà Nội, TP.HCM, Đà Nẵng đặt đồ ăn qua app trong tháng qua</span></div>
+    <div class="stat"><b>46,3%</b><span>người trẻ thành thị muốn thay đổi thói quen ăn uống</span></div>
+    <div class="stat"><b>57%</b><span>người tiêu dùng tìm món dễ chuẩn bị hoặc chỉ cần hâm nóng (2022)</span></div>
   </div>
+
+  <div class="grid2">
+    <div class="panel">
+      <h3>Ai nắm thị trường giao đồ ăn</h3>
+      <div class="seg" role="group" aria-label="Chọn phạm vi"><button aria-pressed="true" data-s="vn">Cả nước (chi tiêu)</button><button aria-pressed="false" data-s="hcm">TP.HCM (người dùng)</button></div>
+      <div class="chart" id="share-chart" style="min-height:110px"></div>
+      <p class="note" id="share-note"></p>
+    </div>
+    <div class="panel">
+      <h3>Thị trường đồ ăn chế biến sẵn tại Việt Nam</h3>
+      <p class="sub">Dự báo tăng gần gấp 3 trong 7 năm, khoảng 16,8% mỗi năm.</p>
+      <div class="chart" id="rte-chart" style="min-height:200px"></div>
+    </div>
+  </div>
+
+  <div class="takeaway"><strong>Điều này có nghĩa là</strong>Kênh bán chính là ứng dụng giao đồ ăn, và tại TP.HCM nên ưu tiên GrabFood. Đồ ăn làm sẵn là mảng tăng nhanh, nên một sản phẩm healthy đóng gói có thể đi cả kênh giao ngay lẫn cửa hàng tiện lợi về sau.</div>
+
+  <details class="sources">
+    <summary>Nguồn của chương 5</summary>
+    <ul>
+      <li>Momentum Works, chi tiêu giao đồ ăn 2025 và thị phần — <a href="https://e.vnexpress.net/news/business/data-speaks/vietnamese-spend-2-1b-on-food-delivery-in-2025-5011109.html" target="_blank" rel="noopener">VnExpress</a>, <a href="https://theinvestor.vn/vietnams-online-food-delivery-market-tops-21-bln-as-foreign-apps-dominate-d18259.html" target="_blank" rel="noopener">The Investor</a></li>
+      <li>Decision Lab, nghiên cứu ứng dụng giao đồ ăn 2025 (65% người dùng, thị phần theo thành phố) — <a href="https://www.decisionlab.co/racing-ahead-vietnams-competitive-food-delivery-landscape" target="_blank" rel="noopener">decisionlab.co</a>, <a href="https://hanoitimes.vn/shopeefood-grabfood-hold-sway-in-vietnam-s-food-delivery-market.763967.html" target="_blank" rel="noopener">Hanoi Times</a>, <a href="https://dtinews.dantri.com.vn/print/20250710142707966.htm" target="_blank" rel="noopener">DTiNews</a></li>
+      <li>Vero và Decision Lab, sách trắng về thói quen ăn uống (46,3%) — <a href="https://vero-asean.com/whitepaper/helping-brands-tap-into-vietnams-changing-eating-habits/" target="_blank" rel="noopener">vero-asean.com</a></li>
+      <li>Mintel, thị trường bữa ăn sẵn Việt Nam (57%) — <a href="https://www.mintel.com/insights/food-and-drink/what-brands-can-learn-from-vietnams-ready-meal-market/" target="_blank" rel="noopener">mintel.com</a></li>
+      <li>BlueWeave Consulting, thị trường đồ ăn chế biến sẵn Việt Nam — <a href="https://www.marketresearch.com/BlueWeave-Consulting-v4239/Vietnam-Ready-Eat-RTE-Food-41715733" target="_blank" rel="noopener">marketresearch.com</a></li>
+    </ul>
+  </details>
 </section>
 
-<!-- S5 DAY 5 · ONSEN -->
-<section class="snap" id="s5" data-idx="5">
-  <div class="snap-bg" style="background-color:#030c12;background-image:url('https://images.unsplash.com/photo-1708789715218-e1d9e8ae68ca?w=1920&q=80')"></div>
-  <div class="snap-overlay"></div>
-  <div class="day-body">
-    <div class="day-label">Ngày 5 · Thứ 3, 19 Tháng 1, 2027</div>
-    <h2 class="day-city">ONSEN</h2>
-    <p class="day-wow">🛁 7 nhà tắm công cộng lịch sử 1 ngày — mỗi nơi màu nước khác nhau — đêm là feast cua Matsuba</p>
-    <div class="day-chips">
-      <span class="chip">♨️ Bồn Riêng</span>
-      <span class="chip">🛁 7 Sotoyu</span>
-      <span class="chip">🐟 Ăn Vặt Phố</span>
-      <span class="chip">🦀 Cua Matsuba 🌟</span>
-      <span class="chip">🍶 Sake Hyogo</span>
-    </div>
-    <button class="detail-btn" onclick="openSheet(5)">
-      <svg width="15" height="15" viewBox="0 0 15 15" fill="none">
-        <path d="M7.5 2.5v10M3 9l4.5 4.5L12 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-      Xem Chi Tiết
-    </button>
-  </div>
+<!-- KẾT LUẬN -->
+<section class="ending" id="ket-luan">
+  <h2>Kết luận: năm điều nên làm</h2>
+  <ol>
+    <li><b>Đổi cách gọi.</b> Bỏ “eat clean” làm thông điệp chính. Dùng “healthy”, “salad”, “gạo lứt”, “giàu đạm”, đúng những từ khách đang tìm.</li>
+    <li><b>Bán qua app trước.</b> Nhu cầu nằm ở các tìm kiếm “gần tôi” và ứng dụng giao đồ ăn. Tại TP.HCM, ưu tiên GrabFood.</li>
+    <li><b>Xây thương hiệu, không chỉ mở quán.</b> 534 quán nhưng không ai vượt quá 10% thị phần. Chất lượng đồng đều và nhận diện rõ ràng là lợi thế.</li>
+    <li><b>Chọn quận có chủ đích.</b> Trung tâm để có khách ngay, hoặc thử một bếp chỉ giao hàng ở Gò Vấp, Tân Phú hay Bình Tân để kiểm chứng nhu cầu chưa được đáp ứng.</li>
+    <li><b>Định giá 60.000–80.000đ cho hộp cơm hằng ngày,</b> và dành mức trên 100.000đ cho dòng cao cấp có lý do rõ ràng.</li>
+  </ol>
+  <p class="limits">Giới hạn của dữ liệu: Google Trends chỉ cho biết mức độ quan tâm tương đối, không phải số lượt tìm. Số quán là số kết quả tìm kiếm, có thể bỏ sót quán không dùng các từ khoá này. Không nền tảng nào công bố số đơn hay số phần ăn bán ra.</p>
 </section>
 
-<!-- S6 DAY 6 · OSAKA -->
-<section class="snap" id="s6" data-idx="6">
-  <div class="snap-bg" style="background-color:#050015;background-image:url('https://images.unsplash.com/photo-1584505489290-96eb4e406d08?w=1920&q=80')"></div>
-  <div class="snap-overlay"></div>
-  <div class="day-body">
-    <div class="day-label">Ngày 6 · Thứ 4, 20 Tháng 1, 2027</div>
-    <h2 class="day-city">OSAKA</h2>
-    <p class="day-wow">🌿 teamLab Botanical Garden: trứng cây phát sáng trong rừng tối — về nhà Shabu-shabu AYCE Wagyu</p>
-    <div class="day-chips">
-      <span class="chip">🚅 Kounotori</span>
-      <span class="chip">🏠 Dotonbori</span>
-      <span class="chip">🌿 teamLab 🌟</span>
-      <span class="chip">🍲 Shabu-shabu AYCE</span>
-    </div>
-    <button class="detail-btn" onclick="openSheet(6)">
-      <svg width="15" height="15" viewBox="0 0 15 15" fill="none">
-        <path d="M7.5 2.5v10M3 9l4.5 4.5L12 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-      Xem Chi Tiết
-    </button>
-  </div>
-</section>
+</main>
 
-<!-- S7 DAY 7 · NINTENDO -->
-<section class="snap" id="s7" data-idx="7">
-  <div class="snap-bg" style="background-color:#0a0318;background-image:url('https://images.unsplash.com/photo-1701338462908-6022ef7cb466?w=1920&q=80')"></div>
-  <div class="snap-overlay"></div>
-  <div class="day-body">
-    <div class="day-label">Ngày 7 · Thứ 5, 21 Tháng 1, 2027</div>
-    <h2 class="day-city">NINTENDO</h2>
-    <p class="day-wow">🍄 Bước qua ống warp vào vương quốc Mario — cả ngày USJ với Express Pass không xếp hàng</p>
-    <div class="day-chips">
-      <span class="chip">🎢 USJ</span>
-      <span class="chip">🍄 Mario Kart 🌟</span>
-      <span class="chip">🦍 DK Coaster</span>
-      <span class="chip">🧙 Harry Potter</span>
-      <span class="chip">🦀 Kanizou AYCE</span>
-    </div>
-    <button class="detail-btn" onclick="openSheet(7)">
-      <svg width="15" height="15" viewBox="0 0 15 15" fill="none">
-        <path d="M7.5 2.5v10M3 9l4.5 4.5L12 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-      Xem Chi Tiết
-    </button>
-  </div>
-</section>
+<footer>Báo cáo nghiên cứu thị trường, thu thập dữ liệu ngày 01/12/2026. Các con số từ ứng dụng và Google Trends là ảnh chụp tại thời điểm đó và sẽ thay đổi theo thời gian.</footer>
 
-<!-- S8 DAY 8 · NARA -->
-<section class="snap" id="s8" data-idx="8">
-  <div class="snap-bg" style="background-color:#0a1205;background-image:url('https://images.unsplash.com/photo-1526481280693-3bfa7568e0f3?w=1920&q=80')"></div>
-  <div class="snap-overlay"></div>
-  <div class="day-body">
-    <div class="day-label">Ngày 8 · Thứ 6, 22 Tháng 1, 2027</div>
-    <h2 class="day-city">NARA</h2>
-    <p class="day-wow">🦌 1,200 hươu áo đông cúi chào xin bánh — rồi Đại Phật 15m trong công trình gỗ lớn nhất thế giới</p>
-    <div class="day-chips">
-      <span class="chip">🦌 Hươu Sika 🌟</span>
-      <span class="chip">🏯 Tōdai-ji</span>
-      <span class="chip">🍡 Naramachi</span>
-      <span class="chip">⛩️ Kasuga Taisha</span>
-      <span class="chip">🥩 TATARA Kobe Beef</span>
-    </div>
-    <button class="detail-btn" onclick="openSheet(8)">
-      <svg width="15" height="15" viewBox="0 0 15 15" fill="none">
-        <path d="M7.5 2.5v10M3 9l4.5 4.5L12 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-      Xem Chi Tiết
-    </button>
-  </div>
-</section>
-
-<!-- S9 DAY 9 · KANSAI -->
-<section class="snap" id="s9" data-idx="9">
-  <div class="snap-bg" style="background-color:#08101a;background-image:url('https://images.unsplash.com/photo-1590559899731-a382839e5549?w=1920&q=80')"></div>
-  <div class="snap-overlay"></div>
-  <div class="day-body">
-    <div class="day-label">Ngày 9 · Thứ 7, 23 Tháng 1, 2027</div>
-    <h2 class="day-city">KANSAI</h2>
-    <p class="day-wow">🍜 Tự thiết kế Cup Noodle riêng → thuyền vàng quanh hào lâu đài → đêm cuối tại cổng KIX</p>
-    <div class="day-chips">
-      <span class="chip">🍜 Cup Noodles</span>
-      <span class="chip">🦪 Kuromon</span>
-      <span class="chip">🏯 Osaka Castle 🌟</span>
-      <span class="chip">🚂 Nankai Rapi:t</span>
-      <span class="chip">✈️ KIX Hotel</span>
-    </div>
-    <button class="detail-btn" onclick="openSheet(9)">
-      <svg width="15" height="15" viewBox="0 0 15 15" fill="none">
-        <path d="M7.5 2.5v10M3 9l4.5 4.5L12 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-      Xem Chi Tiết
-    </button>
-  </div>
-</section>
-
-<!-- S10 DAY 10 · BAY VỀ -->
-<section class="snap" id="s10" data-idx="10">
-  <div class="snap-bg" style="background-color:#060610;background-image:url('https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=1920&q=80')"></div>
-  <div class="snap-overlay"></div>
-  <div class="day-body">
-    <div class="day-label">Ngày 10 · Chủ Nhật, 24 Tháng 1, 2027</div>
-    <h2 class="day-city">BAY VỀ</h2>
-    <p class="day-wow">✈️ VN321 KIX → Hồ Chí Minh 10:00 → 13:55 · Hotel Nikko cách cổng check-in chỉ 3 phút đi bộ</p>
-    <div class="day-chips">
-      <span class="chip">☀️ Dậy 6:45</span>
-      <span class="chip">✈️ VN321</span>
-      <span class="chip">🕙 Cất cánh 10:00</span>
-      <span class="chip">🏡 Về SG 13:55</span>
-      <span class="chip">👋 Sayonara 🇯🇵</span>
-    </div>
-    <button class="detail-btn" onclick="openSheet(10)">
-      <svg width="15" height="15" viewBox="0 0 15 15" fill="none">
-        <path d="M7.5 2.5v10M3 9l4.5 4.5L12 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-      Xem Chi Tiết
-    </button>
-    <p class="site-credit">© 2026 RickyKN</p>
-  </div>
-</section>
-
-<!-- BACKDROP -->
-<div class="backdrop" id="backdrop" onclick="closeSheet()"></div>
-
-<!-- DYNAMIC BOTTOM SHEET -->
-<div class="sheet" id="sheet">
-  <div class="sheet-grip-row" id="grip-zone">
-    <div class="sheet-grip"></div>
-  </div>
-  <div class="sheet-header">
-    <div>
-      <div class="sheet-badge" id="sheet-badge"></div>
-      <h3 class="sheet-h2" id="sheet-h2"></h3>
-      <p class="sheet-sub" id="sheet-sub"></p>
-    </div>
-    <button class="sheet-close" onclick="closeSheet()" aria-label="Đóng">
-      <svg width="11" height="11" viewBox="0 0 11 11" fill="none">
-        <path d="M1 1l9 9M10 1L1 10" stroke="#000" stroke-width="1.7" stroke-linecap="round"/>
-      </svg>
-    </button>
-  </div>
-  <div class="sheet-scroll">
-    <div class="tl-head">Lịch Trình Chi Tiết</div>
-    <div class="timeline" id="timeline"></div>
-    <div class="day-total" id="day-total">
-      <div>
-        <div class="dt-label" id="dt-label"></div>
-        <div class="dt-sub"   id="dt-sub"></div>
-      </div>
-      <div style="text-align:right">
-        <div class="dt-val" id="dt-val"></div>
-        <div class="dt-per" id="dt-per"></div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- MENU DRAWER -->
-<div class="menu-bd" id="menu-bd" onclick="closeMenu()"></div>
-<div class="menu-drawer" id="menu-drawer">
-  <div class="menu-title">Japan Winter WOW</div>
-  <div class="menu-dates">15 – 24 Tháng 1 · 2027</div>
-  <div class="menu-item" onclick="goTo(0); closeMenu()">
-    <div class="menu-icon">🗾</div>
-    Lịch Trình
-    <span class="menu-chev">›</span>
-  </div>
-  <div class="menu-item" onclick="openPanel('bookings'); closeMenu()">
-    <div class="menu-icon">📋</div>
-    Đặt Chỗ
-    <span class="menu-chev">›</span>
-  </div>
-  <div class="menu-item" onclick="openPanel('budget'); closeMenu()">
-    <div class="menu-icon">💴</div>
-    Ngân Sách
-    <span class="menu-chev">›</span>
-  </div>
-  <div class="menu-item" onclick="openPanel('transport'); closeMenu()">
-    <div class="menu-icon">🚅</div>
-    Giao Thông
-    <span class="menu-soon">Sắp ra mắt</span>
-  </div>
-  <div class="menu-credit">Designed & built by RickyKN · © 2026</div>
-</div>
-
-<!-- ══════════════════════════════════
-     PANEL — BOOKINGS
-══════════════════════════════════ -->
-<div class="panel" id="panel-bookings">
-  <div class="panel-topbar">
-    <span class="panel-title">📋 Đặt Chỗ & Vé</span>
-    <button class="panel-close" onclick="closePanel()" aria-label="Đóng">
-      <svg width="11" height="11" viewBox="0 0 11 11" fill="none">
-        <path d="M1 1l9 9M10 1L1 10" stroke="#000" stroke-width="1.7" stroke-linecap="round"/>
-      </svg>
-    </button>
-  </div>
-  <div class="panel-scroll">
-
-    <!-- ✅ Confirmed -->
-    <div class="bk-section-head">✅ Đã Xác Nhận</div>
-
-    <div class="bk-card">
-      <div class="bk-icon">✈️</div>
-      <div class="bk-body">
-        <div class="bk-name">Vietnam Airlines VN306 · SGN → NRT</div>
-        <div class="bk-detail">Thứ 6, 15/01/2027 · Xuất phát 10:10 SA · Đến Narita ~6h sau<br>10 hành khách · Hành lý gửi tầm 23kg / người</div>
-        <div class="bk-badge ok">✓ Đã xác nhận</div>
-      </div>
-    </div>
-
-    <div class="bk-card">
-      <div class="bk-icon">✈️</div>
-      <div class="bk-body">
-        <div class="bk-name">Vietnam Airlines VN321 · KIX → SGN</div>
-        <div class="bk-detail">Chủ Nhật, 24/01/2027 · Cất cánh 10:00 SA · Về Tân Sơn Nhất 13:55<br>10 hành khách · Check-in tại KIX Terminal 1</div>
-        <div class="bk-badge ok">✓ Đã xác nhận</div>
-      </div>
-    </div>
-
-    <div class="bk-card">
-      <div class="bk-icon">🏠</div>
-      <div class="bk-body">
-        <div class="bk-name">JJ House Higashi-Shinjuku — Tokyo</div>
-        <div class="bk-detail">15/01 – 17/01/2027 · 2 đêm · Nhà nguyên căn 10 người<br>Gần Shinjuku-sanchome · Trả phòng 10:00 ngày 17/01</div>
-        <div class="bk-badge ok">✓ ₫31,08 triệu · đã thanh toán</div>
-      </div>
-    </div>
-
-    <div class="bk-card">
-      <div class="bk-icon">🏨</div>
-      <div class="bk-body">
-        <div class="bk-name">Kyoto Hotel — Ga Kyoto</div>
-        <div class="bk-detail">17/01 – 18/01/2027 · 1 đêm<br>Gần ga Kyoto · Thuận tiện đi Arashiyama và bắt tàu sáng hôm sau</div>
-        <div class="bk-badge ok">✓ ₫12,58 triệu · đã thanh toán</div>
-      </div>
-    </div>
-
-    <div class="bk-card">
-      <div class="bk-icon">♨️</div>
-      <div class="bk-body">
-        <div class="bk-name">Onishiya Suishoen Ryokan — Kinosaki Onsen</div>
-        <div class="bk-detail">18/01 – 20/01/2027 · 2 đêm · Bao gồm tất cả bữa ăn<br>Cua Matsuba kaiseki · Thẻ 7 Sotoyu · Thanh toán khi trả phòng</div>
-        <div class="bk-badge warn">₫87,74 triệu · trả tại ryokan</div>
-      </div>
-    </div>
-
-    <div class="bk-card">
-      <div class="bk-icon">🏠</div>
-      <div class="bk-body">
-        <div class="bk-name">Airbnb Apartment Hotel 11 Dotonbori — Osaka</div>
-        <div class="bk-detail">20/01 – 23/01/2027 · 3 đêm · Căn hộ gần kênh Dotonbori<br>Vali lớn từ Tokyo sẽ được giao tới trước khi nhóm đến</div>
-        <div class="bk-badge ok">✓ ₫32,05 triệu · đã thanh toán</div>
-      </div>
-    </div>
-
-    <div class="bk-card">
-      <div class="bk-icon">🏨</div>
-      <div class="bk-body">
-        <div class="bk-name">Hotel Nikko Kansai Airport</div>
-        <div class="bk-detail">23/01 – 24/01/2027 · 1 đêm · Nối thẳng với KIX Terminal 1<br>Cầu bộ có mái che 3 phút · Thanh toán trực tiếp tại khách sạn</div>
-        <div class="bk-badge warn">₫13,06 triệu · trả tại khách sạn</div>
-      </div>
-    </div>
-
-    <div class="bk-sep"></div>
-
-    <!-- ⚡ Cần đặt -->
-    <div class="bk-section-head">⚡ Cần Đặt Ngay</div>
-
-    <div class="bk-card">
-      <div class="bk-icon">🥩</div>
-      <div class="bk-body">
-        <div class="bk-name">TATARA Umeda — Teppanyaki Bò Kobe</div>
-        <div class="bk-detail">Ngày 8 · 22/01/2027 · ~19:30<br>Đầy 6-8 tuần trước → Đặt ngay trong tuần này!</div>
-        <div class="bk-badge urgent">⚡ ĐẶT NGAY · tatara-osaka.jp</div>
-      </div>
-    </div>
-
-    <div class="bk-card">
-      <div class="bk-icon">🎢</div>
-      <div class="bk-body">
-        <div class="bk-name">USJ Studio Pass + Express Pass 7</div>
-        <div class="bk-detail">Ngày 7 · 21/01/2027 · Mở cửa 8:00<br>Mua online 60 ngày trước → Đặt lịch mua giữa tháng 11/2026</div>
-        <div class="bk-badge urgent">⚡ Đặt giữa tháng 11/2026 · usj.co.jp</div>
-      </div>
-    </div>
-
-    <div class="bk-card">
-      <div class="bk-icon">🦀</div>
-      <div class="bk-body">
-        <div class="bk-name">Kanizou Umeda — AYCE Cua Tuyết & Cua Hoàng Đế</div>
-        <div class="bk-detail">Ngày 7 · 21/01/2027 · ~19:00<br>Đặt bàn trước 4-6 tuần</div>
-        <div class="bk-badge urgent">⚡ Đặt 4-6 tuần trước</div>
-      </div>
-    </div>
-
-    <div class="bk-card">
-      <div class="bk-icon">🍲</div>
-      <div class="bk-body">
-        <div class="bk-name">Onyasai Dotonbori — Shabu-shabu AYCE Wagyu</div>
-        <div class="bk-detail">Ngày 6 · 20/01/2027 · ~20:30<br>Đặt bàn trước 4-6 tuần</div>
-        <div class="bk-badge urgent">⚡ Đặt 4-6 tuần trước</div>
-      </div>
-    </div>
-
-    <div class="bk-card">
-      <div class="bk-icon">🛺</div>
-      <div class="bk-body">
-        <div class="bk-name">Ebisuya Rickshaw — Arashiyama</div>
-        <div class="bk-detail">Ngày 3 · 17/01/2027 · ~16:00 · 4 xe kéo<br>Đặt điện thoại trực tiếp</div>
-        <div class="bk-badge urgent">⚡ Gọi đặt trước · 075-864-4444</div>
-      </div>
-    </div>
-
-    <div class="bk-card">
-      <div class="bk-icon">🏙️</div>
-      <div class="bk-body">
-        <div class="bk-name">Shibuya Sky Rooftop 230m</div>
-        <div class="bk-detail">Ngày 2 · 16/01/2027 · ~15:00<br>Đặt vé trước online để chắc suất</div>
-        <div class="bk-badge warn">Đặt trước · shibuya-scramble-square.com</div>
-      </div>
-    </div>
-
-    <div class="bk-card">
-      <div class="bk-icon">🌿</div>
-      <div class="bk-body">
-        <div class="bk-name">teamLab Botanical Garden — Osaka</div>
-        <div class="bk-detail">Ngày 6 · 20/01/2027 · 18:15<br>Đặt vé trước, số lượng có hạn theo khung giờ</div>
-        <div class="bk-badge warn">Đặt trước · teamlab.art</div>
-      </div>
-    </div>
-
-  </div><!-- /panel-scroll -->
-</div><!-- /panel-bookings -->
-
-<!-- ══════════════════════════════════
-     PANEL — BUDGET
-══════════════════════════════════ -->
-<div class="panel" id="panel-budget">
-  <div class="panel-topbar">
-    <span class="panel-title">💴 Ngân Sách Chuyến Đi</span>
-    <button class="panel-close" onclick="closePanel()" aria-label="Đóng">
-      <svg width="11" height="11" viewBox="0 0 11 11" fill="none">
-        <path d="M1 1l9 9M10 1L1 10" stroke="#000" stroke-width="1.7" stroke-linecap="round"/>
-      </svg>
-    </button>
-  </div>
-  <div class="panel-scroll">
-
-    <!-- HERO TOTAL -->
-    <div class="budget-hero">
-      <div class="budget-hero-label">Tổng Chi Phí Ước Tính · Cả Đoàn</div>
-      <div class="budget-hero-val">~₫340 triệu</div>
-      <div class="budget-hero-sub">~₫38 triệu / người · ~AU$2,033 / người</div>
-    </div>
-
-    <!-- DONUT CHART CARD -->
-    <div class="budget-chart-card">
-      <div class="budget-chart-wrap">
-        <svg id="budget-chart" width="110" height="110" viewBox="0 0 110 110" style="display:block;">
-          <circle cx="55" cy="55" r="48" fill="none" stroke="#f0f0f5" stroke-width="13.5"/>
-          <circle cx="55" cy="55" r="48" fill="none" stroke="#007AFF" stroke-width="13.5" stroke-dasharray="156.6 145.0" transform="rotate(-90 55 55)"/>
-          <circle cx="55" cy="55" r="48" fill="none" stroke="#FF9500" stroke-width="13.5" stroke-dasharray="56.8 244.8" transform="rotate(96.9 55 55)"/>
-          <circle cx="55" cy="55" r="48" fill="none" stroke="#FF375F" stroke-width="13.5" stroke-dasharray="43.9 257.7" transform="rotate(164.7 55 55)"/>
-          <circle cx="55" cy="55" r="48" fill="none" stroke="#34C759" stroke-width="13.5" stroke-dasharray="40.8 260.8" transform="rotate(217.1 55 55)"/>
-          <circle cx="55" cy="55" r="48" fill="none" stroke="#AF52DE" stroke-width="13.5" stroke-dasharray="3.5 298.1" transform="rotate(265.8 55 55)"/>
-        </svg>
-        <div class="budget-chart-center">
-          <div class="budget-chart-center-label">On-ground</div>
-          <div class="budget-chart-center-val">₫340M</div>
-        </div>
-      </div>
-      <div class="budget-legend">
-        <div class="budget-legend-row"><div class="budget-legend-dot" style="background:#007AFF"></div><div class="budget-legend-name">Chỗ Ở</div><div class="budget-legend-val">₫176,5M</div></div>
-        <div class="budget-legend-row"><div class="budget-legend-dot" style="background:#FF9500"></div><div class="budget-legend-name">Ẩm Thực</div><div class="budget-legend-val">₫64,0M</div></div>
-        <div class="budget-legend-row"><div class="budget-legend-dot" style="background:#FF375F"></div><div class="budget-legend-name">Vui Chơi</div><div class="budget-legend-val">₫49,5M</div></div>
-        <div class="budget-legend-row"><div class="budget-legend-dot" style="background:#34C759"></div><div class="budget-legend-name">Giao Thông</div><div class="budget-legend-val">₫46,0M</div></div>
-        <div class="budget-legend-row"><div class="budget-legend-dot" style="background:#AF52DE"></div><div class="budget-legend-name">Linh Tinh</div><div class="budget-legend-val">₫4,0M</div></div>
-      </div>
-    </div>
-
-    <!-- CATEGORY BARS -->
-    <div class="bk-section-head" style="margin-top:8px">Phân Tích Theo Hạng Mục</div>
-
-    <div class="budget-cat-card">
-      <div class="budget-cat-row"><span class="budget-cat-name">🛌 Chỗ Ở</span><span class="budget-cat-val">₫176,5 triệu</span></div>
-      <div class="budget-cat-bar"><div class="budget-cat-fill" style="width:52%;background:#007AFF"></div></div>
-      <div class="budget-cat-sub">52% tổng · 5 nơi ở · 9 đêm · Bao gồm cua Matsuba kaiseki tại ryokan</div>
-    </div>
-
-    <div class="budget-cat-card">
-      <div class="budget-cat-row"><span class="budget-cat-name">🍽️ Ẩm Thực</span><span class="budget-cat-val">₫64,0 triệu</span></div>
-      <div class="budget-cat-bar"><div class="budget-cat-fill" style="width:18.8%;background:#FF9500"></div></div>
-      <div class="budget-cat-sub">19% tổng · Bao gồm TATARA ₫21,4M, Kanizou ₫10,4M, Onyasai ₫5,1M</div>
-    </div>
-
-    <div class="budget-cat-card">
-      <div class="budget-cat-row"><span class="budget-cat-name">🎡 Vui Chơi & Tham Quan</span><span class="budget-cat-val">₫49,5 triệu</span></div>
-      <div class="budget-cat-bar"><div class="budget-cat-fill" style="width:14.6%;background:#FF375F"></div></div>
-      <div class="budget-cat-sub">14.5% tổng · USJ Express Pass ₫30,1M chiếm phần lớn</div>
-    </div>
-
-    <div class="budget-cat-card">
-      <div class="budget-cat-row"><span class="budget-cat-name">🚅 Giao Thông Nội Địa</span><span class="budget-cat-val">₫46,0 triệu</span></div>
-      <div class="budget-cat-bar"><div class="budget-cat-fill" style="width:13.5%;background:#34C759"></div></div>
-      <div class="budget-cat-sub">13.5% tổng · Shinkansen Tokyo→Kyoto ₫16,4M, 2 tuyến Ltd Express ₫15,1M</div>
-    </div>
-
-    <div class="budget-cat-card">
-      <div class="budget-cat-row"><span class="budget-cat-name">🛍️ Linh Tinh & Mua Sắm</span><span class="budget-cat-val">₫4,0 triệu</span></div>
-      <div class="budget-cat-bar"><div class="budget-cat-fill" style="width:1.2%;background:#AF52DE"></div></div>
-      <div class="budget-cat-sub">1% tổng · Dự phòng · Quà lưu niệm · KitKat & Royce duty-free</div>
-    </div>
-
-    <!-- DAY-BY-DAY TABLE -->
-    <div class="bk-section-head" style="margin-top:8px">Chi Phí Theo Ngày</div>
-
-    <div class="budget-day-card">
-      <div class="budget-day-row">
-        <div class="budget-day-left"><div class="budget-day-name">Ngày 1 · Tokyo đến</div><div class="budget-day-note">Tsukiji · Senso-ji · Omoide Yokocho</div></div>
-        <div class="budget-day-right"><div class="budget-day-cost">₫8,05M</div><div class="budget-day-per">~₫895k/người</div></div>
-      </div>
-      <div class="budget-day-row">
-        <div class="budget-day-left"><div class="budget-day-name">Ngày 2 · Shibuya</div><div class="budget-day-note">Gyoen · Harajuku · Shibuya Sky</div></div>
-        <div class="budget-day-right"><div class="budget-day-cost">₫10,67M</div><div class="budget-day-per">~₫1,19M/người</div></div>
-      </div>
-      <div class="budget-day-row">
-        <div class="budget-day-left"><div class="budget-day-name">Ngày 3 · Kyoto</div><div class="budget-day-note">🚅 Shinkansen + Arashiyama Rickshaw</div></div>
-        <div class="budget-day-right"><div class="budget-day-cost">₫28,72M</div><div class="budget-day-per">~₫3,19M/người</div></div>
-      </div>
-      <div class="budget-day-row">
-        <div class="budget-day-left"><div class="budget-day-name">Ngày 4 · Kinosaki</div><div class="budget-day-note">Tàu Kinosaki · Ryokan check-in</div></div>
-        <div class="budget-day-right"><div class="budget-day-cost">₫11,57M</div><div class="budget-day-per">~₫1,29M/người</div></div>
-      </div>
-      <div class="budget-day-row">
-        <div class="budget-day-left"><div class="budget-day-name">Ngày 5 · Onsen</div><div class="budget-day-note">7 Sotoyu · Kaiseki cua trong ryokan</div></div>
-        <div class="budget-day-right"><div class="budget-day-cost">₫2,63M</div><div class="budget-day-per">~₫294k/người</div></div>
-      </div>
-      <div class="budget-day-row">
-        <div class="budget-day-left"><div class="budget-day-name">Ngày 6 · Osaka</div><div class="budget-day-note">Kounotori · teamLab · Onyasai</div></div>
-        <div class="budget-day-right"><div class="budget-day-cost">₫16,08M</div><div class="budget-day-per">~₫1,79M/người</div></div>
-      </div>
-      <div class="budget-day-row">
-        <div class="budget-day-left"><div class="budget-day-name">Ngày 7 · USJ</div><div class="budget-day-note">🎢 Nintendo World + Kanizou AYCE</div></div>
-        <div class="budget-day-right"><div class="budget-day-cost">₫47,17M</div><div class="budget-day-per">~₫5,24M/người</div></div>
-      </div>
-      <div class="budget-day-row">
-        <div class="budget-day-left"><div class="budget-day-name">Ngày 8 · Nara</div><div class="budget-day-note">🦌 Hươu · Todai-ji · TATARA Kobe Beef</div></div>
-        <div class="budget-day-right"><div class="budget-day-cost">₫27,12M</div><div class="budget-day-per">~₫3,01M/người</div></div>
-      </div>
-      <div class="budget-day-row">
-        <div class="budget-day-left"><div class="budget-day-name">Ngày 9 · Kansai</div><div class="budget-day-note">Cup Noodles · Osaka Castle · KIX</div></div>
-        <div class="budget-day-right"><div class="budget-day-cost">₫11,41M</div><div class="budget-day-per">~₫1,27M/người</div></div>
-      </div>
-      <div class="budget-day-row">
-        <div class="budget-day-left"><div class="budget-day-name">Ngày 10 · Bay về</div><div class="budget-day-note">Duty-free · VN321 cất cánh 10:00</div></div>
-        <div class="budget-day-right"><div class="budget-day-cost">~₫0</div><div class="budget-day-per">Đã bao gồm</div></div>
-      </div>
-    </div>
-
-    <!-- ACCOMMODATION BREAKDOWN -->
-    <div class="bk-section-head" style="margin-top:8px">Chỗ Ở — Chi Tiết</div>
-
-    <div class="budget-day-card">
-      <div class="budget-day-row">
-        <div class="budget-day-left"><div class="budget-day-name">🏠 JJ House · Shinjuku</div><div class="budget-day-note">15-17/01 · 2 đêm · Đã thanh toán</div></div>
-        <div class="budget-day-right"><div class="budget-day-cost">₫31,08M</div><div class="budget-day-per">AU$1,672</div></div>
-      </div>
-      <div class="budget-day-row">
-        <div class="budget-day-left"><div class="budget-day-name">🏨 Kyoto Hotel</div><div class="budget-day-note">17-18/01 · 1 đêm · Đã thanh toán</div></div>
-        <div class="budget-day-right"><div class="budget-day-cost">₫12,58M</div><div class="budget-day-per">AU$677</div></div>
-      </div>
-      <div class="budget-day-row">
-        <div class="budget-day-left"><div class="budget-day-name">♨️ Onishiya Ryokan · Kinosaki</div><div class="budget-day-note">18-20/01 · 2 đêm · Gồm tất cả bữa ăn</div></div>
-        <div class="budget-day-right"><div class="budget-day-cost">₫87,74M</div><div class="budget-day-per">¥533,206</div></div>
-      </div>
-      <div class="budget-day-row">
-        <div class="budget-day-left"><div class="budget-day-name">🏠 Airbnb Dotonbori · Osaka</div><div class="budget-day-note">20-23/01 · 3 đêm · Đã thanh toán</div></div>
-        <div class="budget-day-right"><div class="budget-day-cost">₫32,05M</div><div class="budget-day-per">AU$1,724</div></div>
-      </div>
-      <div class="budget-day-row">
-        <div class="budget-day-left"><div class="budget-day-name">🏨 Hotel Nikko KIX</div><div class="budget-day-note">23-24/01 · 1 đêm · Trả tại khách sạn</div></div>
-        <div class="budget-day-right"><div class="budget-day-cost">₫13,06M</div><div class="budget-day-per">¥79,410</div></div>
-      </div>
-    </div>
-
-    <div class="budget-fx">Tỷ giá ngày 17/06/2026 · AU$1 = ₫18,593 · ¥1 = ₫164.5<br>Số liệu mang tính ước tính · Chi phí thực tế có thể thay đổi</div>
-
-  </div><!-- /panel-scroll -->
-</div><!-- /panel-budget -->
-
-<!-- ══════════════════════════════════
-     PANEL — TRANSPORT
-══════════════════════════════════ -->
-<div class="panel" id="panel-transport">
-  <div class="panel-topbar">
-    <span class="panel-title">🚅 Giao Thông & Tàu Điện</span>
-    <button class="panel-close" onclick="closePanel()" aria-label="Đóng">
-      <svg width="11" height="11" viewBox="0 0 11 11" fill="none">
-        <path d="M1 1l9 9M10 1L1 10" stroke="#000" stroke-width="1.7" stroke-linecap="round"/>
-      </svg>
-    </button>
-  </div>
-  <div class="panel-scroll" style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:70svh;text-align:center;padding:40px 28px;">
-
-    <!-- Icon -->
-    <div style="font-size:3.8rem;margin-bottom:24px;opacity:0.22">🗾</div>
-
-    <!-- Badge -->
-    <div style="display:inline-flex;align-items:center;gap:6px;font-size:0.6rem;font-weight:700;letter-spacing:1.8px;text-transform:uppercase;color:#ff375f;background:rgba(255,55,95,0.08);padding:5px 14px;border-radius:50px;margin-bottom:20px;">
-      ✦ Sắp Ra Mắt
-    </div>
-
-    <h2 style="font-size:1.55rem;font-weight:800;color:#000;letter-spacing:-0.03em;line-height:1.2;margin-bottom:14px;">Bản Đồ Tàu Điện<br>Tương Tác</h2>
-
-    <p style="font-size:0.86rem;color:#555;line-height:1.7;max-width:300px;margin-bottom:32px;">Tính năng này đang được phát triển. Sắp tới bạn có thể xem toàn bộ lịch trình di chuyển theo từng ngày — tuyến xuất phát, ga trung chuyển, và ga đến — trực tiếp trên bản đồ tàu điện Nhật Bản.</p>
-
-    <!-- Feature preview chips -->
-    <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:320px;">
-      <div style="font-size:0.7rem;font-weight:600;padding:7px 14px;border-radius:50px;background:#f5f5f7;color:#555;">🚅 Shinkansen</div>
-      <div style="font-size:0.7rem;font-weight:600;padding:7px 14px;border-radius:50px;background:#f5f5f7;color:#555;">🚇 Metro</div>
-      <div style="font-size:0.7rem;font-weight:600;padding:7px 14px;border-radius:50px;background:#f5f5f7;color:#555;">🚃 Ltd Express</div>
-      <div style="font-size:0.7rem;font-weight:600;padding:7px 14px;border-radius:50px;background:#f5f5f7;color:#555;">📍 Từng Ngày</div>
-      <div style="font-size:0.7rem;font-weight:600;padding:7px 14px;border-radius:50px;background:#f5f5f7;color:#555;">💴 Giá Vé</div>
-    </div>
-
-  </div>
-</div><!-- /panel-transport -->
+<div class="tip" id="tip" role="status"></div>
 
 <script>
-
-/* ── SNOW ── */
-(function(){
-  const c=document.getElementById('snow'),ctx=c.getContext('2d');
-  let W,H;
-  const fl=Array.from({length:60},()=>({x:Math.random()*window.innerWidth,y:Math.random()*window.innerHeight,r:Math.random()*1.8+0.4,sp:Math.random()*0.4+0.12,sw:Math.random()*0.45-0.22}));
-  function resize(){W=c.width=window.innerWidth;H=c.height=window.innerHeight;}
-  resize(); window.addEventListener('resize',resize);
-  function draw(){ctx.clearRect(0,0,W,H);ctx.fillStyle='rgba(210,228,255,0.88)';fl.forEach(f=>{ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,Math.PI*2);ctx.fill();f.y+=f.sp;f.x+=f.sw;if(f.y>H){f.y=-4;f.x=Math.random()*W;}if(f.x>W)f.x=0;if(f.x<0)f.x=W;});requestAnimationFrame(draw);}
-  draw();
-})();
-
-/* ── HERO BG ── */
-(function(){
-  const bg=document.getElementById('hero-bg');
-  const src='https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=1920&q=80';
-  bg.style.backgroundImage="url('"+src+"')";
-  const img=new Image();img.onload=()=>bg.classList.add('ready');img.src=src;
-})();
-
-/* ── SECTIONS & DOTS ── */
-const allSections=Array.from({length:11},(_,i)=>document.getElementById('s'+i)).filter(Boolean);
-const dots=document.querySelectorAll('.dot');
-const logoEl=document.getElementById('topbar-logo');
-let currentIdx=0;
-
-function setActive(idx){
-  currentIdx=idx;
-  dots.forEach((d,i)=>d.classList.toggle('active',i===idx));
-  logoEl.classList.toggle('show',idx>0);
-}
-
-const observer=new IntersectionObserver(entries=>{
-  entries.forEach(e=>{
-    if(!e.isIntersecting)return;
-    e.target.classList.add('live');
-    setActive(parseInt(e.target.dataset.idx||'0'));
-  });
-},{threshold:0.55});
-
-allSections.forEach(s=>observer.observe(s));
-
-function goTo(idx){const el=allSections[idx];if(el)el.scrollIntoView({behavior:'smooth'});}
-
-/* ── DAY DATA ── */
-const dayData = {
-  1: {
-    badge: '✦ Ngày 1 · Thứ 6, 15/01/2027',
-    title: 'Đến Tokyo',
-    subtitle: 'Narita · Tsukiji · Asakusa · Shinjuku',
-    events: [
-      { icon:'✈️', time:'7:45 SA', name:'Đáp xuống Narita (NRT)',
-        info:'Nhập cảnh nhóm 10 người ~2 giờ. Phòng cho bé tại khu Arrivals để cho ăn và thay tã. Nhận thẻ IC Suica tại máy tự động hoặc quầy — dùng tap-to-pay suốt chuyến đi.',
-        pills:[] },
-      { icon:'🚃', time:'~10:00', name:'Keisei Ltd Express → Ueno',
-        info:'~60 phút, có chỗ để hành lý lớn và xe đẩy. Em bé đi miễn phí.',
-        pills:[{t:'cost',v:'~₫1,38 triệu cả đoàn'}] },
-      { icon:'🚇', time:'~10:15', name:'Ueno → Tsukiji · Metro Hibiya Line',
-        info:'~3 trạm, cực nhanh. Tap thẻ IC qua cổng.',
-        pills:[{t:'cost',v:'~₫207k cả đoàn'}] },
-      { icon:'🍣', time:'~11:15', name:'Chợ Ngoài Tsukiji 🌟',
-        info:'Sushi tươi, trứng cuộn nướng tamagoyaki, sò điệp nướng, nhím biển, canh nóng. Dạo vừa ăn vừa đi — ghé trước 12:30 khi hàng còn đông.',
-        pills:[{t:'cost',v:'~₫2,22 triệu cả đoàn'}] },
-      { icon:'⛩️', time:'~12:30', name:'Asakusa · Senso-ji',
-        info:'Toei Asakusa Line ~8 phút. Phố đèn lồng Nakamise-dori dẫn đến cổng Kaminarimon huyền thoại. Bánh senbei nướng, matcha soft-serve, kéo thăm omikuji.',
-        pills:[{t:'free',v:'⛩️ Vào đền miễn phí'},{t:'cost',v:'Tàu ~₫207k cả đoàn'}] },
-      { icon:'🚇', time:'~15:00', name:'Asakusa → Shinjuku · Metro Ginza Line',
-        info:'~35 phút đến Shinjuku-sanchome, đi bộ 5 phút đến JJ House.',
-        pills:[{t:'cost',v:'~₫253k cả đoàn'}] },
-      { icon:'🏠', time:'~16:00', name:'Nhận Phòng — JJ House Higashi-Shinjuku ✅',
-        info:'Nhà nguyên căn cho cả đoàn 10 người. Trả phòng 17/01 lúc 10:00. Vali lớn sẽ được gửi đến Osaka qua Takkyubin sáng ngày 17/1 (đặt qua quầy lễ tân tối hôm trước).',
-        pills:[{t:'paid',v:'✓ ₫31,08 triệu · 2 đêm · đã thanh toán'}] },
-      { icon:'🍢', time:'~19:00', name:'Omoide Yokocho — Memory Lane 🌟',
-        info:'Phố nhỏ yakitori & izakaya đèn vàng ấm áp — đi bộ 5 phút từ nhà. Xiên gà nướng khói, bia lạnh, tiếng nói cười nhộn nhịp. Đêm đầu tiên tại Tokyo không thể quên.',
-        pills:[{t:'cost',v:'~₫3,79 triệu cả đoàn'}] }
-    ],
-    totalNote: 'chưa bao gồm chỗ ở',
-    total: '~₫8,05 triệu',
-    perNote: 'cả đoàn · ~₫895k / người'
-  },
-
-  2: {
-    badge: '✦ Ngày 2 · Thứ 7, 16/01/2027',
-    title: 'Shinjuku · Harajuku · Shibuya',
-    subtitle: 'Base: JJ House Higashi-Shinjuku (đêm 2)',
-    events: [
-      { icon:'🌳', time:'~9:30', name:'Shinjuku Gyoen',
-        info:'Vườn quốc gia rộng 58ha — đường phẳng, mận trắng nở sớm tháng 1, khu vườn Pháp yên tĩnh. Hoàn hảo để thư giãn sau chuyến bay dài. Đi bộ 10 phút từ JJ House.',
-        pills:[{t:'cost',v:'~₫578k vào cửa (5 NL + 4 trẻ)'}] },
-      { icon:'⛩️', time:'~10:30', name:'Meiji Jingu',
-        info:'Tàu Fukutoshin Line 1 trạm đến Meiji-Jingumae. Đường rừng rải sỏi dẫn vào cổng torii khổng lồ, hàng trăm thùng rượu sake hiến tế. Em bé thích tiếng trống kagura.',
-        pills:[{t:'free',v:'⛩️ Đền miễn phí'},{t:'cost',v:'Tàu ~₫207k'}] },
-      { icon:'🌈', time:'~12:00', name:'Harajuku Takeshita-dori',
-        info:'Crepes cầu vồng, kẹo bông lớn như cái đầu, cửa hàng purikura, thời trang indie Nhật Bản. Đường đi bộ 5 phút từ Meiji Jingu.',
-        pills:[{t:'cost',v:'~₫1,32 triệu ăn vặt cả đoàn'}] },
-      { icon:'🍽️', time:'~13:00', name:'Omotesando — Bữa Trưa',
-        info:'Đại lộ zelkova cây bên đường. Ramen Afuri, bánh mì Viron, hay cafe Bills nổi tiếng. Đi bộ 5 phút từ Harajuku.',
-        pills:[{t:'cost',v:'~₫2,63 triệu cả đoàn'}] },
-      { icon:'🌆', time:'~14:30', name:'Shibuya Scramble Crossing 🌟',
-        info:'Giao lộ đông nhất thế giới — khi đèn đổi, 500,000 người/ngày cùng đổ ra. Chụp ảnh nhóm trước khi lên Shibuya Sky!',
-        pills:[{t:'free',v:'📸 Miễn phí'},{t:'cost',v:'Tàu Ginza Line ~₫207k'}] },
-      { icon:'🏙️', time:'~15:00', name:'Shibuya Sky — Rooftop 230m 🌟',
-        info:'Sân thượng mở hoàn toàn cao 230m, view 360° Tokyo không cản tầm mắt. Đặt trước online tại shibuya-scramble-square.com',
-        pills:[{t:'cost',v:'~₫3,05 triệu cả đoàn'},{t:'urgent',v:'⚡ Đặt trước tại shibuya-scramble-square.com'}] },
-      { icon:'🚃', time:'~17:30', name:'Về JJ House',
-        info:'Ginza Line 2 trạm về Shinjuku-sanchome. Nghỉ ngơi trước bữa tối.',
-        pills:[{t:'cost',v:'~₫207k'}] },
-      { icon:'🍜', time:'~19:00', name:'Shinjuku Dinner',
-        info:'Isetan B2 depachika food hall (sashimi, sushi premium), hoặc Kabukicho ramen chính gốc. Cách nhà đi bộ 5-10 phút.',
-        pills:[{t:'cost',v:'~₫2,63 triệu cả đoàn'}] }
-    ],
-    totalNote: 'chỗ ở đã bao gồm trong đêm 1',
-    total: '~₫10,67 triệu',
-    perNote: 'cả đoàn · ~₫1,19 triệu / người'
-  },
-
-  3: {
-    badge: '✦ Ngày 3 · Chủ Nhật, 17/01/2027',
-    title: 'Shinkansen → Kyoto & Arashiyama',
-    subtitle: 'Tokyo → Kyoto · Arashiyama · Rickshaw',
-    events: [
-      { icon:'🧳', time:'7:00', name:'Gửi Vali Lớn Qua Takkyubin',
-        info:'Gửi 4 vali lớn đến Osaka Airbnb (nhận 20/1). Đặt qua quầy lễ tân JJ House tối hôm trước. Chỉ mang hành lý xách tay hôm nay.',
-        pills:[{t:'cost',v:'~₫2,64 triệu (4 vali)'}] },
-      { icon:'🚃', time:'10:00', name:'JR Chuo Line Shinjuku → Tokyo Station',
-        info:'Ga Tokyo là nơi xuất phát Shinkansen. Đến sớm 30 phút để mua ekiben.',
-        pills:[{t:'cost',v:'~₫330k cả đoàn'}] },
-      { icon:'🍱', time:'10:15', name:'Mua Ekiben Tại Tokyo Station',
-        info:'Bento hộp đặc biệt Nhật Bản cho chuyến tàu — cơm cá, sushi pressed, wagyu. Mua trước khi lên ke tàu. Ăn trên tàu là một trải nghiệm!',
-        pills:[{t:'cost',v:'~₫1,65 triệu (9 hộp)'}] },
-      { icon:'🚅', time:'10:33', name:'Shinkansen Nozomi · Tokyo → Kyoto 🌟',
-        info:'2 giờ 15 phút thần tốc. Núi Phú Sĩ hiện ra bên PHẢI khoảng phút 45-50 sau Tokyo — đặt vé ghế loại J (bên phải chiều đi) để thấy rõ nhất!',
-        pills:[{t:'cost',v:'~₫16,37 triệu (9 vé · em bé miễn phí)'}] },
-      { icon:'🏨', time:'~12:50', name:'Nhận Phòng Kyoto Hotel ✅',
-        info:'Khách sạn gần ga Kyoto. Gửi hành lý tại lễ tân nếu phòng chưa sẵn sàng, rồi lên đường Arashiyama ngay.',
-        pills:[{t:'paid',v:'✓ ₫12,58 triệu · 1 đêm · đã thanh toán'}] },
-      { icon:'🚃', time:'~14:00', name:'JR Sagano Line → Saga-Arashiyama',
-        info:'15 phút từ ga Kyoto. Xuống ga Saga-Arashiyama, đi bộ 5 phút vào rừng tre.',
-        pills:[{t:'cost',v:'~₫277k cả đoàn'}] },
-      { icon:'🎋', time:'~14:30', name:'Rừng Tre Arashiyama 🌟',
-        info:'Con đường tre cao vút lọc ánh sáng vàng mùa đông — tiếng tre cọ nhau trong gió lạnh. Đường thẳng phẳng hoàn toàn, xe đẩy thoải mái. Đến trước 15:30 để tránh đông.',
-        pills:[{t:'free',v:'🎋 Vào miễn phí'}] },
-      { icon:'🛺', time:'~16:00', name:'Xe Kéo Ebisuya 🌟',
-        info:'4 xe kéo đưa cả gia đình qua phố cổ Arashiyama, vườn Tenryu-ji và bờ sông Oi lúc hoàng hôn. Đặt trước: 075-864-4444.',
-        pills:[{t:'cost',v:'~₫5,78 triệu (4 xe · 30 phút)'},{t:'urgent',v:'⚡ Đặt trước: 075-864-4444'}] },
-      { icon:'🍜', time:'~19:00', name:'Kyoto Station Ramen Koji',
-        info:'Tầng 10 ga Kyoto, 9 quán ramen tụ họp — từ tonkotsu đến shio. View đẹp xuống sân ga về đêm.',
-        pills:[{t:'cost',v:'~₫1,65 triệu cả đoàn'}] }
-    ],
-    totalNote: 'chưa bao gồm chỗ ở',
-    total: '~₫28,72 triệu',
-    perNote: 'cả đoàn · ~₫3,19 triệu / người'
-  },
-
-  4: {
-    badge: '✦ Ngày 4 · Thứ 2, 18/01/2027',
-    title: 'Vào Kinosaki Onsen',
-    subtitle: 'Kyoto → Kinosaki · Nhận Phòng Ryokan',
-    events: [
-      { icon:'☀️', time:'6:00 – 8:30', name:'(Tùy chọn) Kiyomizudera Sáng Sớm',
-        info:'Chùa treo trên vách núi — nhìn xuống Kyoto lúc rạng đông. Sàn gỗ nổi tiếng, đài nước Otowa. Taxi từ khách sạn ~¥2,000 một chiều.',
-        pills:[{t:'note',v:'TÙY CHỌN · ~₫1,25 triệu (taxi + vé)'}] },
-      { icon:'🚅', time:'10:34', name:'Ltd Express "Kinosaki" · Kyoto → Kinosaki Onsen',
-        info:'2 giờ 32 phút qua vùng nông thôn Nhật Bản đẹp như tranh. Tàu dừng thẳng tại Kinosaki Onsen Station. Đặt vé trước để chắc chỗ.',
-        pills:[{t:'cost',v:'~₫7,62 triệu cả đoàn (9 vé · em bé miễn phí)'}] },
-      { icon:'🦀', time:'~13:00', name:'Ăn Trưa Tại Kinosaki',
-        info:'Kani-don (cơm cua nóng hổi), bò Tajima chuẩn Nhật, hay men-tori udon gần ga. Thị trấn nhỏ xinh — đi bộ từ ga.',
-        pills:[{t:'cost',v:'~₫2,80 triệu cả đoàn'}] },
-      { icon:'🏯', time:'~14:00', name:'Nhận Phòng Onishiya Suishoen Ryokan 🌟',
-        info:'Mặc yukata, đi dép geta gỗ, dạo kênh đèn lồng. Ryokan lịch sử có cầu gỗ bắc qua sông Otani. Bao gồm 2 bữa kaiseki mỗi ngày. Thanh toán khi trả phòng.',
-        pills:[{t:'paid',v:'₫87,80 triệu · 2 đêm · tất cả bữa ăn · trả khi checkout'}] },
-      { icon:'🚡', time:'~15:30', name:'Cáp Treo Daishi Ropeway',
-        info:'Tầm nhìn panorama thị trấn onsen và Biển Nhật Bản. Tổng cộng 4 phút lên xuống — đơn giản nhưng view tuyệt vời.',
-        pills:[{t:'cost',v:'~₫1,15 triệu cả đoàn'}] },
-      { icon:'♨️', time:'Tối', name:'Sotoyu Tour — 7 Nhà Tắm Công Cộng',
-        info:'Thẻ 7 nhà tắm gỗ lịch sử, bắt đầu từ Goshonoyu (lớn nhất). Mặc yukata ra phố, mang theo thau & khăn ryokan. Đây là linh hồn của Kinosaki!',
-        pills:[{t:'free',v:'♨️ Bao gồm trong ryokan'}] },
-      { icon:'🍽️', time:'~19:00', name:'Kaiseki Tại Onishiya',
-        info:'Bữa tối trong phòng riêng: sashimi tươi, tempura, tofu Kyoto, cháo chao miso. Phục vụ bởi okami (bà chủ ryokan) trong trang phục truyền thống.',
-        pills:[{t:'free',v:'🍽️ Bao gồm trong ryokan'}] }
-    ],
-    totalNote: 'chưa kể ryokan (đã bao gồm ăn uống)',
-    total: '~₫11,57 triệu',
-    perNote: 'cả đoàn · ~₫1,29 triệu / người'
-  },
-
-  5: {
-    badge: '✦ Ngày 5 · Thứ 3, 19/01/2027',
-    title: 'Ngày Onsen Toàn Phần',
-    subtitle: 'Kinosaki · 7 Sotoyu · Cua Matsuba Kaiseki',
-    events: [
-      { icon:'🍚', time:'7:00', name:'Bữa Sáng Nhật Bản Tại Phòng Riêng',
-        info:'Cá nướng, canh miso, cơm trắng, dưa muối tsukemono, đậu phụ silken. Nhìn ra kênh đèn lồng sáng sớm.',
-        pills:[{t:'free',v:'🍽️ Bao gồm trong ryokan'}] },
-      { icon:'♨️', time:'8:30', name:'Kashikiri — Bồn Tắm Riêng Gia Đình 🌟',
-        info:'Đặt bồn kashikiri tối hôm trước tại quầy lễ tân. 30 phút tắm ấm áp riêng tư cho cả nhà — trẻ em và em bé thoải mái, không lo người lạ. Nguồn natri clorua tốt cho da.',
-        pills:[{t:'cost',v:'~₫658k (bồn riêng 30 phút)'}] },
-      { icon:'🚶', time:'Cả ngày', name:'Dạo 7 Sotoyu Nhà Tắm Lịch Sử',
-        info:'Goshonoyu → Ichino-yu → Mandomé-yu → Kouno-yu → Satono-yu → Jizo-yu → Yanagi-yu. Mỗi nơi có nguồn nước và nhiệt độ riêng. Mặc yukata ra phố giữa các lần tắm!',
-        pills:[{t:'free',v:'♨️ Tất cả bao gồm trong ryokan'}] },
-      { icon:'🐟', time:'Chiều', name:'Ăn Vặt Phố Kinosaki',
-        info:'Bánh bao cua matsuba nóng hổi, bò Tajima xiên nướng, trứng onsen tamago, pudding sữa kem. Các quầy nhỏ dọc hai bờ kênh.',
-        pills:[{t:'cost',v:'~₫1,97 triệu cả đoàn'}] },
-      { icon:'🦀', time:'19:00', name:'Kaiseki Cua Matsuba 🌟',
-        info:'Bữa tối hoàng gia: sashimi cua tươi thái mỏng, cua nướng nguyên con, lẩu cua sukiyaki, cháo cua kết thúc. Mùa cua chính vụ tháng 11 – tháng 3. Rượu sake Hyogo.',
-        pills:[{t:'free',v:'🦀 Bao gồm trong ryokan (trọn gói)'}] }
-    ],
-    totalNote: 'tất cả ăn uống bao gồm trong ryokan',
-    total: '~₫2,63 triệu',
-    perNote: 'cả đoàn · ~₫294k / người (chỉ bồn tắm riêng + ăn vặt)'
-  },
-
-  6: {
-    badge: '✦ Ngày 6 · Thứ 4, 20/01/2027',
-    title: 'Kinosaki → Osaka & teamLab',
-    subtitle: 'Shin-Osaka · Dotonbori · teamLab · Shabu-shabu',
-    events: [
-      { icon:'🍚', time:'8:00', name:'Bữa Sáng Nhật Cuối Tại Onishiya',
-        info:'Trả phòng sau bữa sáng. Cảm ơn nhân viên ryokan — truyền thống Nhật là để lại phòng ngăn nắp. Gửi hành lý tại sảnh trong khi chờ taxi.',
-        pills:[{t:'free',v:'🍽️ Bao gồm trong ryokan'}] },
-      { icon:'🚅', time:'10:40', name:'Ltd Express "Kounotori" · Kinosaki → Shin-Osaka',
-        info:'2 giờ 40 phút qua vùng nông thôn. Mua ekiben tại ga Kinosaki trước khi lên tàu — bento hải sản địa phương.',
-        pills:[{t:'cost',v:'~₫7,50 triệu cả đoàn (9 vé)'}] },
-      { icon:'🚕', time:'~13:20', name:'Taxi-Van Đến Airbnb Namba',
-        info:'2 taxi-van từ Shin-Osaka đến Dotonbori. Vali lớn đã được Takkyubin giao đến sẵn từ Tokyo!',
-        pills:[{t:'cost',v:'~₫1,15 triệu (2 xe)'}] },
-      { icon:'🏠', time:'~14:00', name:'Nhận Phòng Airbnb Dotonbori ✅',
-        info:'Căn hộ rộng rãi gần kênh Dotonbori, Shinsaibashi đi bộ 5 phút. 3 đêm tại đây.',
-        pills:[{t:'paid',v:'✓ ₫32,05 triệu · 3 đêm · đã thanh toán'}] },
-      { icon:'🦑', time:'~16:00', name:'Dạo Dotonbori',
-        info:'Cầu Ebisubashi · Biển Glico Man nhảy · Takoyaki nóng hổi bên đường · Ramen Ichiran · Cửa hàng Don Quijote 5 tầng. Chụp ảnh nhóm trước biển Glico!',
-        pills:[{t:'free',v:'📸 Dạo phố miễn phí'}] },
-      { icon:'🚇', time:'~18:00', name:'Metro → Công Viên Nagai',
-        info:'Osaka Metro Midosuji Line: Namba → Nagai ~8 phút, 2 trạm.',
-        pills:[{t:'cost',v:'~₫322k cả đoàn'}] },
-      { icon:'🌿', time:'18:15', name:'teamLab Botanical Garden Osaka 🌟',
-        info:'Vườn thực vật biến thành xứ sở thần tiên ban đêm: trứng cây khổng lồ phát sáng, hoa sen 3D nổi trên hồ, căn phòng cầu vồng đổi màu theo tiếng động. ĐẶT VÉ TRƯỚC.',
-        pills:[{t:'cost',v:'~₫2,01 triệu cả đoàn'},{t:'urgent',v:'⚡ Đặt trước tại teamlab.art'}] },
-      { icon:'🍲', time:'~20:30', name:'Onyasai Dotonbori — Shabu-shabu AYCE 🌟',
-        info:'Thịt bò Wagyu, hải sản tươi, rau, bún Nhật — tự nhúng lẩu không giới hạn 90 phút. Đặt bàn trước 4-6 tuần.',
-        pills:[{t:'cost',v:'~₫5,10 triệu cả đoàn'},{t:'urgent',v:'⚡ Đặt bàn 4-6 tuần trước'}] }
-    ],
-    totalNote: 'chưa bao gồm chỗ ở',
-    total: '~₫16,08 triệu',
-    perNote: 'cả đoàn · ~₫1,79 triệu / người'
-  },
-
-  7: {
-    badge: '✦ Ngày 7 · Thứ 5, 21/01/2027',
-    title: 'Super Nintendo World (USJ)',
-    subtitle: 'Universal Studios Japan · Kanizou AYCE Crab',
-    events: [
-      { icon:'🚇', time:'7:45', name:'Metro → USJ',
-        info:'Osaka Metro Chuo Line: Namba → Sakurajima ~30 phút. ĐẾN SỚM — vào Super Nintendo World trước đám đông là then chốt!',
-        pills:[{t:'cost',v:'~₫369k cả đoàn'}] },
-      { icon:'🎢', time:'8:00 mở cổng', name:'Studio Pass + Express Pass 7 🌟',
-        info:'Mua trước 60 ngày (khoảng giữa tháng 11/2026). Express Pass 7 đảm bảo Mario Kart, DK Mine-Cart Madness & Harry Potter không xếp hàng. Mua trực tiếp tại usj.co.jp.',
-        pills:[{t:'cost',v:'~₫30,12 triệu (4 NL + 4 trẻ · em bé miễn phí)'},{t:'urgent',v:'⚡ Mua tháng 11/2026 tại usj.co.jp'}] },
-      { icon:'🎮', time:'9:00', name:'Super Nintendo World 🌟',
-        info:'Power-Up Band cho trẻ em: thu thập stamps Goomba, thách đấu mini-games tương tác với Bowser Jr. CHIỀU CAO TỐI THIỂU: Mario Kart & DK Mine-Cart 107cm, Yoshi 92cm.',
-        pills:[{t:'cost',v:'~₫2,31 triệu Power-Up Bands (trẻ em)'},{t:'note',v:'⚠️ Mario Kart & DK: chiều cao ≥ 107cm'}] },
-      { icon:'🍄', time:'~12:00', name:"Kinopio's Café",
-        info:"Đặt ngay khi vào cổng qua app USJ. Burger hình nấm Mushroom, Thực Phẩm Super Star, nước Mario. Không đặt được thì xếp hàng sớm.",
-        pills:[{t:'cost',v:'~₫2,97 triệu cả đoàn'}] },
-      { icon:'⚡', time:'~14:30', name:'The Wizarding World of Harry Potter',
-        info:'Lâu đài Hogwarts, Hogsmeade phủ tuyết, Forbidden Journey (EP7), The Flight of the Hippogriff. Butterbeer nóng mùa đông!',
-        pills:[{t:'cost',v:'~₫1,05 triệu Butterbeer cho tất cả'}] },
-      { icon:'🦀', time:'~19:00', name:'Kanizou Umeda — AYCE Cua 🌟',
-        info:'AYCE: cua tuyết + cua hoàng đế + sashimi + yakiniku không giới hạn 120 phút. Nhà hàng nổi tiếng nhất Osaka về hải sản. Đặt bàn 4-6 tuần trước.',
-        pills:[{t:'cost',v:'~₫10,40 triệu cả đoàn'},{t:'urgent',v:'⚡ Đặt bàn 4-6 tuần trước'}] }
-    ],
-    totalNote: 'ngày chi phí lớn nhất chuyến đi',
-    total: '~₫47,17 triệu',
-    perNote: 'cả đoàn · ~₫5,24 triệu / người'
-  },
-
-  8: {
-    badge: '✦ Ngày 8 · Thứ 6, 22/01/2027',
-    title: 'Nara — Thành Phố Hươu',
-    subtitle: 'Tōdai-ji · Kasuga Taisha · TATARA Kobe Beef',
-    events: [
-      { icon:'🚃', time:'9:30', name:'Kintetsu Ltd Express · Namba → Kintetsu Nara',
-        info:'~40 phút, vé khứ hồi. Trẻ em dưới 6 miễn phí.',
-        pills:[{t:'cost',v:'~₫2,67 triệu (khứ hồi cả đoàn)'}] },
-      { icon:'🦌', time:'~10:15', name:'Công Viên Nara 🌟',
-        info:'1,200 hươu sika sống tự do — áo đông dày mịn, học cúi chào để xin bánh. MẸO: đút bánh trước khi hươu húc mạnh! Trẻ em sẽ nhớ mãi trải nghiệm này.',
-        pills:[{t:'free',v:'🌿 Vào công viên miễn phí'},{t:'cost',v:'~₫330k shika-senbei (bánh crackers)'}] },
-      { icon:'🏯', time:'~11:30', name:'Tōdai-ji — Đại Phật Đường 🌟',
-        info:'Công trình gỗ lớn nhất thế giới chứa Đại Phật Vairocana cao 15m nặng 500 tấn. Cột trụ có lỗ bằng đúng kích thước lỗ mũi Đại Phật — chui qua để có phúc! Trẻ em dưới 18 miễn phí.',
-        pills:[{t:'cost',v:'~₫495k (5 người lớn · trẻ em miễn phí)'}] },
-      { icon:'🍡', time:'~13:00', name:'Naramachi — Bữa Trưa Phố Cổ Edo',
-        info:'Phố cổ thời Edo bảo tồn nguyên vẹn. Kakinoha-zushi (sushi lá hồng), mochi nướng, matcha soft-serve, udon ấm. Đường hẻm nhỏ đẹp để chụp ảnh.',
-        pills:[{t:'cost',v:'~₫1,78 triệu cả đoàn'}] },
-      { icon:'⛩️', time:'~14:30', name:'Kasuga Taisha',
-        info:'3,000 đèn đồng treo trên mái + đèn đá xếp dọc con đường — thắp sáng lung linh 2 lần/năm. Linh thú là hươu, nên hươu tụ tập quanh đền khá nhiều.',
-        pills:[{t:'cost',v:'~₫413k vào nội điện (bên ngoài miễn phí)'}] },
-      { icon:'🚃', time:'~17:00', name:'Kintetsu → Namba Về Nhà',
-        info:'~40 phút về Airbnb. Nghỉ ngơi trước bữa tối đặc biệt nhất chuyến đi.',
-        pills:[] },
-      { icon:'🥩', time:'~19:30', name:'TATARA Umeda — Teppanyaki Bò Kobe 🌟',
-        info:'Đầu bếp teppanyaki nướng trực tiếp trước mặt: bò Kobe A5 thuần chủng Tajima, tôm hùm, foie gras. Thực đơn 10 món. ĐẶT GẤP — đầy 6-8 tuần trước.',
-        pills:[{t:'cost',v:'~₫21,40 triệu cả đoàn (₫2,38 triệu / người)'},{t:'urgent',v:'⚡ ĐẶT NGAY — đầy 6-8 tuần trước'}] }
-    ],
-    totalNote: 'chưa bao gồm chỗ ở (Airbnb đã thanh toán)',
-    total: '~₫27,12 triệu',
-    perNote: 'cả đoàn · ~₫3,01 triệu / người'
-  },
-
-  9: {
-    badge: '✦ Ngày 9 · Thứ 7, 23/01/2027',
-    title: 'Cup Noodles · Osaka Castle · KIX',
-    subtitle: 'Ngày cuối Osaka → Check-in Hotel Nikko KIX',
-    events: [
-      { icon:'🌅', time:'7:00', name:'Dậy Sớm & Đóng Gói',
-        info:'Ngày cuối tại Osaka! Ăn sáng tại konbini gần Dotonbori. Đóng gói hành lý trước khi trả phòng lúc 10:00.',
-        pills:[] },
-      { icon:'🗄️', time:'8:30', name:'ecbo Cloak Namba — Gửi Hành Lý',
-        info:'Gửi tất cả vali lớn tại ecbo cloak Namba trước khi trả phòng. Không lo kéo hành lý cả ngày cuối. Nhận lại lúc 18:00 trước khi bắt tàu KIX.',
-        pills:[{t:'cost',v:'~₫1,05 triệu (~8 túi lớn)'}] },
-      { icon:'🏠', time:'9:00', name:'Trả Phòng Airbnb Dotonbori',
-        info:'Check-out trước 10:00. Cảm ơn chủ nhà — để lại nhà sạch sẽ.',
-        pills:[] },
-      { icon:'🚃', time:'9:15', name:'Hankyu Takarazuka Line · Umeda → Ikeda',
-        info:'~30 phút, 1 vé bao gồm cả chiều về.',
-        pills:[{t:'cost',v:'~₫459k (khứ hồi cả đoàn)'}] },
-      { icon:'🍜', time:'9:45', name:'Bảo Tàng Cup Noodles Ikeda 🌟',
-        info:'Tự thiết kế vỏ Cup Noodle của riêng, chọn súp & 4 topping, đóng gói mang về. Trẻ em mê mẩn từng bước. Thêm khu triển lãm lịch sử instant noodle thú vị.',
-        pills:[{t:'cost',v:'~₫1,06 triệu (vé vào + tự làm noodle)'}] },
-      { icon:'🦪', time:'~12:00', name:'Kuromon Ichiba Market — Bữa Trưa Dạo',
-        info:'Chợ ẩm thực Osaka: wagyu bò cuộn nướng ngay trước mắt, sò điệp Hokkaido size khổng lồ, fugu tempura, kem matcha. Ăn dạo trong chợ.',
-        pills:[{t:'cost',v:'~₫4,46 triệu cả đoàn'}] },
-      { icon:'🚕', time:'~13:30', name:'Taxi-Van → Lâu Đài Osaka',
-        info:'10 phút taxi từ Kuromon. 2 xe cho cả đoàn.',
-        pills:[{t:'cost',v:'~₫1,15 triệu (2 xe)'}] },
-      { icon:'🏯', time:'~13:45', name:'Lâu Đài Osaka + Thuyền Gozabune 🌟',
-        info:'Thuyền rồng vàng của Shogun lướt quanh hào thành 20 phút — cũng từng là thuyền của Toyotomi Hideyoshi. Cổ tháp 8 tầng + tầng quan sát nhìn xuống toàn thành phố.',
-        pills:[{t:'cost',v:'~₫1,48 triệu (vé thuyền + tháp · trẻ em giảm giá)'}] },
-      { icon:'🛍️', time:'~16:00', name:'Shopping Cuối Osaka',
-        info:'Don Quijote (đồ lưu niệm giá tốt), Shinsaibashi-suji, chụp ảnh Glico Man lần cuối. Mua KitKat matcha, pocky, đồ len ấm. Nhớ để phần trong vali!',
-        pills:[{t:'free',v:'🛍️ Tùy ý ngân sách'}] },
-      { icon:'🚂', time:'~18:00', name:'Nankai rapi:t → KIX Terminal 1',
-        info:'Lấy hành lý tại ecbo Namba trước. Tàu rapi:t thiết kế robot futuristic, 38 phút thẳng KIX. Xuống Terminal 1.',
-        pills:[{t:'cost',v:'~₫1,72 triệu (9 vé)'}] },
-      { icon:'🏨', time:'~18:40', name:'Hotel Nikko Kansai Airport ✅',
-        info:'Qua cầu bộ có mái che 3 phút đến Terminal 1. Vào phòng sớm, tắm thoải mái, ngủ sớm — sáng mai dậy 6:45. Thanh toán trực tiếp tại khách sạn.',
-        pills:[{t:'paid',v:'₫13,06 triệu · 1 đêm · thanh toán tại khách sạn'}] }
-    ],
-    totalNote: 'chưa kể khách sạn KIX',
-    total: '~₫11,41 triệu',
-    perNote: 'cả đoàn · ~₫1,27 triệu / người'
-  },
-
-  10: {
-    badge: '✦ Ngày 10 · Chủ Nhật, 24/01/2027',
-    title: 'Bay Về Sài Gòn',
-    subtitle: 'KIX Terminal 1 → Tân Sơn Nhất · VN321',
-    events: [
-      { icon:'⏰', time:'6:45', name:'Dậy & Chuẩn Bị Lần Cuối',
-        info:'Hotel Nikko cách cổng kiểm tra an ninh chỉ 3 phút đi bộ qua cầu có mái che trong nhà, hoàn toàn phẳng. Ăn sáng nhanh tại hotel hoặc mua tại café Terminal 1.',
-        pills:[] },
-      { icon:'✈️', time:'7:00', name:'Đến KIX Terminal 1 Làm Thủ Tục',
-        info:'Đến quầy check-in 3 tiếng trước giờ bay (7:00 SA). Vietnam Airlines thường tại cổng 16-32. Nhóm 10 người — đến sớm để không bị tách nhau.',
-        pills:[{t:'free',v:'✓ Vé nhóm VN306/VN321 đã bao gồm'}] },
-      { icon:'🛍️', time:'~8:30', name:'Khu Miễn Thuế KIX — Mua Sắm Cuối',
-        info:'KitKat vị matcha uji & hojicha, socola Royce Nama tươi (giữ lạnh trong hộp xốp), rượu sake nhỏ, tinh dầu DHC, snacks Calbee. Cửa hàng Duty Free mở từ 6:00 SA.',
-        pills:[{t:'free',v:'🛍️ Tùy ý ngân sách cá nhân'}] },
-      { icon:'✈️', time:'10:00', name:'VN321 Cất Cánh · KIX → Hồ Chí Minh 🇯🇵',
-        info:'Bay 5 giờ 55 phút. Đến Tân Sơn Nhất lúc 13:55 (giờ VN). Arigatou gozaimashita, Nihon! Chuyến đi đáng nhớ nhất của gia đình đã hoàn thành.',
-        pills:[{t:'paid',v:'✓ Vé bao gồm trong tour · VN321'}] }
-    ],
-    totalNote: 'ngày về nhà · chi phí tối thiểu',
-    total: '~₫0',
-    perNote: 'tất cả đã bao gồm · Sayonara! 👋'
-  }
+(() => {
+/* ================= DATA ================= */
+const C = { basil:'#1E5B45', leaf:'#5FA36B', turmeric:'#E7A928', chili:'#C8463A', ink:'#17251F', soft:'#4B5D55', mint:'#DCEBE1', line:'#C9D8CE', grey:'#B9C8BE', salad:'#8FD19E', sky:'#5C8FB8' };
+const years = ['2021','2022','2023','2024','2025','2026'];
+const terms = [
+  { name:'eat clean', color:C.chili, v:[4.8,5.5,3.2,2.0,1.0,1.0] },
+  { name:'healthy', color:C.turmeric, v:[23.4,24.6,24.5,25.1,23.9,34.0] },
+  { name:'salad', color:C.leaf, v:[15.4,16.1,15.5,16.8,15.1,23.4] },
+  { name:'keto', color:C.sky, v:[7.2,5.3,6.8,5.5,4.2,2.8] },
+  { name:'giảm cân', color:'#8A6FB0', v:[91.2,84.0,65.1,48.3,38.8,36.3] }
+];
+const monthly = [["2021-11",68],["2021-12",50],["2022-01",45],["2022-02",73],["2022-03",77],["2022-04",70],["2022-05",74],["2022-06",86],["2022-07",73],["2022-08",70],["2022-09",60],["2022-10",58],["2022-11",57],["2022-12",35],["2023-01",27],["2023-02",51],["2023-03",49],["2023-04",45],["2023-05",41],["2023-06",33],["2023-07",45],["2023-08",37],["2023-09",39],["2023-10",31],["2023-11",35],["2023-12",27],["2024-01",31],["2024-02",14],["2024-03",32],["2024-04",15],["2024-05",31],["2024-06",21],["2024-07",27],["2024-08",26],["2024-09",17],["2024-10",20],["2024-11",29],["2024-12",16],["2025-01",6],["2025-02",18],["2025-03",10],["2025-04",12],["2025-05",8],["2025-06",4],["2025-07",8],["2025-08",5],["2025-09",20],["2025-10",8],["2025-11",27],["2025-12",20],["2026-01",18],["2026-02",9],["2026-03",11],["2026-04",6],["2026-05",18],["2026-06",10],["2026-07",15],["2026-08",14],["2026-09",13],["2026-10",0],["2026-11",9]];
+const cities = { healthy:[['Đà Nẵng',100],['Hà Nội',80],['TP.HCM',70]], salad:[['Hà Nội',88],['TP.HCM',74],['Đà Nẵng',67]] };
+const keywords = [
+  ['giảm cân','giảm cân',200,true],['ức gà','ức gà (giàu đạm)',200,true],['gạo lứt','gạo lứt',177,false],['salad','salad',174,false],
+  ['healthy','healthy',165,false],['eat clean','eat clean',157,false],['poke','poke',73,false],['keto','keto',43,false],['low carb','low carb',9,false]];
+const brands = [['Mr.Eco Salad Healthy',16,'chain'],['Green Kitchen',4,'small'],['Healthy Eat Clean Kina',3,'small'],['Bếp Fit Nhà Phong',2,'small'],['Konoha Kitchen',2,'small'],['Hẻm Healthy Food',2,'small'],["Kaui's Kitchen",2,'small'],['Bếp An Lành',2,'small']];
+const districts = [ // name, pop2019, eat clean, healthy, salad, gạo lứt, unique
+  ['Thủ Đức',1013795,33,30,22,22,84],['Quận 1',142625,15,19,33,12,65],['Bình Thạnh',499164,17,15,25,21,62],['Quận 7',360155,11,13,18,16,41],
+  ['Gò Vấp',676899,15,8,5,18,37],['Quận 3',190375,9,10,11,8,36],['Tân Bình',474792,7,14,10,10,35],['Quận 10',234819,5,9,14,14,31],
+  ['Tân Phú',485348,4,10,6,14,30],['Phú Nhuận',163961,4,7,9,11,25],['Quận 4',175329,4,6,5,4,16],['Quận 12',620146,10,9,4,3,14],
+  ['Bình Tân',784173,6,3,2,4,11],['Hóc Môn',542243,5,0,1,6,9],['Quận 6',233561,3,0,1,5,8],['Quận 11',209867,2,3,4,3,8],
+  ['Quận 8',424667,1,2,0,5,7],['Bình Chánh',705508,3,3,2,1,6],['Quận 5',159073,2,3,0,0,4],['Nhà Bè',206837,1,0,1,1,3],
+  ['Củ Chi',462047,0,1,0,1,2],['Cần Giờ',71526,0,0,0,0,0]
+].map(d => ({ name:d[0], pop:d[1], ec:d[2], healthy:d[3], salad:d[4], gaolut:d[5], shops:d[6], per:Math.round(d[6]/d[1]*1e6)/10 }));
+const priceBands = [['Dưới 50.000đ',10],['50.000–79.000đ',35],['80.000–109.000đ',26],['110.000–149.000đ',19],['Từ 150.000đ',11]];
+const ladder = [
+  { p:39000, label:'Bữa trưa bình dân', note:'Bộ sưu tập “Một Người Ăn” của GrabFood: món tối đa 33.000đ + phí 6.000đ', color:C.leaf },
+  { p:65000, label:'Hộp cơm healthy hằng ngày', note:'Khoảng 50.000–79.000đ, nhóm giá có nhiều món nhất (35/101 món) tại Green Monkey Saigon', color:C.turmeric, range:[50000,79000] },
+  { p:85000, label:'Trung vị thương hiệu cao cấp', note:'Giá trung vị 101 món của Green Monkey Saigon trên GrabFood', color:C.basil },
+  { p:165000, label:'Poke bowl, Quận 1', note:'Let’s Poke, chưa gồm phí giao (Znews)', color:C.chili }
+];
+const shares = {
+  vn:{ rows:[['ShopeeFood',48,C.chili],['GrabFood',48,C.leaf],['beFood',4,C.turmeric]], note:'Thị phần theo tổng giá trị đơn hàng năm 2025 (Momentum Works). ShopeeFood và GrabFood ngang nhau.' },
+  hcm:{ rows:[['GrabFood',50,C.leaf],['ShopeeFood',39,C.chili],['beFood',11,C.turmeric]], note:'Thị phần người dùng tại TP.HCM, khảo sát tháng 4/2025 (Decision Lab). GrabFood dẫn đầu. ShopeeFood là phần còn lại sau GrabFood và beFood.' }
 };
 
-/* ── BOTTOM SHEET — DYNAMIC ── */
-const sheetEl    = document.getElementById('sheet');
-const backdropEl = document.getElementById('backdrop');
+/* ================= HELPERS ================= */
+const NS = 'http://www.w3.org/2000/svg';
+const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const vn = (n, d=0) => n.toLocaleString('vi-VN', { minimumFractionDigits:d, maximumFractionDigits:d });
+const money = (n) => vn(n) + 'đ';
+const el = (tag, attrs={}, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+const txt = (parent, x, y, s, attrs={}) => { const a = Object.assign({}, attrs); const st = []; if (a.fill) { st.push('fill:' + a.fill); delete a.fill; } if (a['font-size']) { st.push('font-size:' + a['font-size'] + 'px'); delete a['font-size']; } if (st.length) a.style = st.join(';'); const t = el('text', Object.assign({ x, y }, a), parent); t.textContent = s; return t; };
+const tip = document.getElementById('tip');
+function showTip(ev, title, lines) {
+  tip.replaceChildren(); const b = document.createElement('b'); b.textContent = title; tip.appendChild(b);
+  lines.forEach(l => { const d = document.createElement('div'); d.textContent = l; tip.appendChild(d); });
+  const x = ev.clientX ?? (ev.touches && ev.touches[0].clientX) ?? 0, y = ev.clientY ?? (ev.touches && ev.touches[0].clientY) ?? 0;
+  tip.style.opacity = 1; const w = tip.offsetWidth, h = tip.offsetHeight;
+  tip.style.left = Math.min(window.innerWidth - w - 8, Math.max(8, x + 14)) + 'px';
+  tip.style.top = Math.max(8, y - h - 12) + 'px';
+}
+const hideTip = () => { tip.style.opacity = 0; };
+const lin = (d0, d1, r0, r1) => (v) => r0 + (v - d0) / (d1 - d0 || 1) * (r1 - r0);
+const nice = (m) => { const p = Math.pow(10, Math.floor(Math.log10(m))); return Math.ceil(m / p) * p; };
+const svgFor = (box, h, label) => { box.replaceChildren(); const w = box.clientWidth || 320; const s = el('svg', { viewBox:`0 0 ${w} ${h}`, height:h, role:'img', 'aria-label':label }, box); return [s, w]; };
+const textW = (svg, s) => { const t = txt(svg, -9999, -9999, s); const w = t.getComputedTextLength(); t.remove(); return w; };
 
-function openSheet(dayNum) {
-  const d = dayData[dayNum];
-  if (!d) return;
-
-  document.getElementById('sheet-badge').textContent = d.badge;
-  document.getElementById('sheet-h2').textContent    = d.title;
-  document.getElementById('sheet-sub').textContent   = d.subtitle;
-  document.getElementById('dt-label').textContent    = 'Chi phí Ngày ' + dayNum;
-  document.getElementById('dt-sub').textContent      = d.totalNote;
-  document.getElementById('dt-val').textContent      = d.total;
-  document.getElementById('dt-per').textContent      = d.perNote;
-
-  const tl = document.getElementById('timeline');
-  tl.innerHTML = d.events.map(ev => {
-    const pills = (ev.pills || []).map(p =>
-      '<div class="tl-pill ' + p.t + '">' + p.v + '</div>'
-    ).join('');
-    return '<div class="tl-row">'
-      + '<div class="tl-icon">' + ev.icon + '</div>'
-      + '<div class="tl-right">'
-      + '<div class="tl-time">' + ev.time + '</div>'
-      + '<div class="tl-name">' + ev.name + '</div>'
-      + (ev.info ? '<div class="tl-info">' + ev.info + '</div>' : '')
-      + pills
-      + '</div></div>';
-  }).join('');
-
-  sheetEl.classList.add('open');
-  backdropEl.classList.add('open');
-  document.body.style.overflow = 'hidden';
-
-  const rows = tl.querySelectorAll('.tl-row');
-  rows.forEach((r, i) => {
-    r.style.animationDelay = (i * 0.065) + 's';
-    r.classList.add('pop');
+/* line chart */
+function lineChart(box, { xs, series, h=260, max, xfmt=(x)=>x, yfmt=(v)=>vn(v,1), label, dark=false, animate=false, area=false }) {
+  const [svg, w] = svgFor(box, h, label);
+  const m = { t:12, r:16, b:28, l:34 };
+  const vis = series.filter(s => s.on !== false);
+  const top = max || nice(Math.max(1, ...vis.flatMap(s => s.v)));
+  const x = (i) => m.l + i * (w - m.l - m.r) / Math.max(1, xs.length - 1);
+  const y = lin(0, top, h - m.b, m.t);
+  const gcol = dark ? 'rgba(255,255,255,.10)' : '#E4ECE6', tcol = dark ? '#9FB8AA' : C.soft;
+  for (let i = 0; i <= 4; i++) { const v = top * i / 4; el('line', { x1:m.l, x2:w-m.r, y1:y(v), y2:y(v), stroke:gcol }, svg); txt(svg, m.l-6, y(v)+4, vn(v), { 'text-anchor':'end', fill:tcol }); }
+  const every = Math.ceil(xs.length / Math.max(2, Math.floor((w - m.l - m.r) / 64)));
+  xs.forEach((xv, i) => { if (i % every === 0 || i === xs.length - 1 && xs.length <= 12) txt(svg, x(i), h - 8, xfmt(xv), { 'text-anchor':'middle', fill:tcol }); });
+  vis.forEach(s => {
+    const d = s.v.map((v, i) => (i ? 'L' : 'M') + x(i) + ',' + y(v)).join('');
+    if (area) el('path', { d: d + `L${x(s.v.length-1)},${y(0)}L${x(0)},${y(0)}Z`, fill:s.color, 'fill-opacity':.14 }, svg);
+    const p = el('path', { d, fill:'none', stroke:s.color, 'stroke-width':dark?3.5:2.5, 'stroke-linejoin':'round', 'stroke-linecap':'round' }, svg);
+    if (animate && !reduce) { const L = p.getTotalLength(); p.style.strokeDasharray = L; p.style.strokeDashoffset = L; p.getBoundingClientRect(); p.style.transition = 'stroke-dashoffset 1.6s ease-out'; requestAnimationFrame(() => { p.style.strokeDashoffset = 0; }); }
+    if (xs.length <= 12) s.v.forEach((v, i) => el('circle', { cx:x(i), cy:y(v), r:dark?4:3.5, fill:s.color }, svg));
+    if (dark) { const last = s.v.length - 1; txt(svg, x(last) - 6, y(s.v[last]) - 10, vn(s.v[last], s.v[last] < 10 ? 1 : 0), { 'text-anchor':'end', fill:s.color, 'font-weight':700, 'font-size':13 }); }
   });
-
-  // scroll sheet back to top on open
-  const sc = sheetEl.querySelector('.sheet-scroll');
-  if (sc) sc.scrollTop = 0;
+  const guide = el('line', { y1:m.t, y2:h-m.b, stroke:dark?'rgba(255,255,255,.4)':C.line, 'stroke-dasharray':'3 3', visibility:'hidden' }, svg);
+  const hit = el('rect', { x:m.l, y:0, width:w-m.l-m.r, height:h, fill:'transparent' }, svg);
+  const move = (ev) => {
+    const r = svg.getBoundingClientRect(); const px = ((ev.clientX ?? ev.touches[0].clientX) - r.left) * (w / r.width);
+    const i = Math.max(0, Math.min(xs.length - 1, Math.round((px - m.l) / ((w - m.l - m.r) / Math.max(1, xs.length - 1)))));
+    guide.setAttribute('x1', x(i)); guide.setAttribute('x2', x(i)); guide.setAttribute('visibility', 'visible');
+    showTip(ev, xfmt(xs[i], true), vis.map(s => `${s.name}: ${yfmt(s.v[i])}`));
+  };
+  hit.addEventListener('pointermove', move); hit.addEventListener('pointerdown', move);
+  hit.addEventListener('pointerleave', () => { hideTip(); guide.setAttribute('visibility', 'hidden'); });
 }
 
-function closeSheet() {
-  sheetEl.classList.remove('open');
-  backdropEl.classList.remove('open');
-  document.body.style.overflow = '';
+/* horizontal bars */
+function hbars(box, rows, { label, fmt=(r)=>vn(r.value), onPick, selected } = {}) {
+  const bh = 26, gap = 8, h = rows.length * (bh + gap);
+  const [svg, w] = svgFor(box, h, label);
+  const lw = Math.min(w * 0.42, Math.max(...rows.map(r => textW(svg, r.label))) + 12);
+  const maxV = Math.max(...rows.map(r => r.value)) || 1;
+  const sx = lin(0, maxV, 0, w - lw - 56);
+  rows.forEach((r, i) => {
+    const g = el('g', { transform:`translate(0,${i * (bh + gap)})`, tabindex: onPick ? 0 : -1, style: onPick ? 'cursor:pointer' : '' }, svg);
+    txt(g, lw - 10, bh / 2 + 4, r.label, { 'text-anchor':'end', 'font-weight': selected === r.label ? 700 : 400, fill: selected === r.label ? C.ink : C.soft });
+    el('rect', { x:lw, y:0, width:w-lw, height:bh, fill: selected === r.label ? C.mint : 'transparent', rx:6 }, g);
+    const bar = el('rect', { x:lw, y:3, height:bh-6, rx:5, width:Math.max(2, sx(r.value)), fill:r.color || C.basil }, g);
+    txt(g, lw + Math.max(2, sx(r.value)) + 8, bh / 2 + 4, fmt(r), { class:'val' });
+    const show = (ev) => showTip(ev, r.label, r.tip || [fmt(r)]);
+    g.addEventListener('pointermove', show); g.addEventListener('pointerleave', hideTip);
+    if (onPick) { g.addEventListener('click', () => onPick(r)); g.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onPick(r); } }); }
+  });
 }
 
-/* ── SWIPE DOWN TO CLOSE ── */
-let touchY0 = 0;
-const gripZone = document.getElementById('grip-zone');
-gripZone.addEventListener('touchstart', e => { touchY0 = e.touches[0].clientY; }, { passive: true });
-gripZone.addEventListener('touchend',   e => {
-  if (e.changedTouches[0].clientY - touchY0 > 55) closeSheet();
-}, { passive: true });
-
-/* ── MENU ── */
-const menuDrawerEl = document.getElementById('menu-drawer');
-const menuBdEl     = document.getElementById('menu-bd');
-function openMenu()  { menuDrawerEl.classList.add('open'); menuBdEl.classList.add('open'); }
-function closeMenu() { menuDrawerEl.classList.remove('open'); menuBdEl.classList.remove('open'); }
-
-/* ── KEYBOARD ── */
-document.addEventListener('keydown', e => {
-  if (e.key === 'Escape')    { closeSheet(); closeMenu(); closePanel(); }
-  if (e.key === 'ArrowDown') goTo(Math.min(currentIdx + 1, 10));
-  if (e.key === 'ArrowUp')   goTo(Math.max(currentIdx - 1, 0));
-});
-
-/* ── PANELS (Budget & Bookings) ── */
-let currentPanel = null;
-
-function openPanel(name) {
-  const el = document.getElementById('panel-' + name);
-  if (!el) return;
-  // close any open panel first
-  if (currentPanel && currentPanel !== el) currentPanel.classList.remove('open');
-  currentPanel = el;
-  el.classList.add('open');
-  document.body.style.overflow = 'hidden';
-  // reset scroll to top
-  const sc = el.querySelector('.panel-scroll');
-  if (sc) sc.scrollTop = 0;
+/* segmented control helper */
+function seg(sel, attr, cb) {
+  const group = document.querySelector(sel); const btns = [...group.querySelectorAll('button')];
+  btns.forEach(b => b.addEventListener('click', () => { btns.forEach(x => x.setAttribute('aria-pressed', x === b)); cb(b.dataset[attr]); }));
 }
 
-function closePanel() {
-  if (currentPanel) {
-    currentPanel.classList.remove('open');
-    currentPanel = null;
+/* ================= HERO ================= */
+function drawHero() {
+  lineChart(document.getElementById('hero-chart'), {
+    xs: years, h: 240, dark: true, animate: !drawHero.done, label: 'Biểu đồ: eat clean giảm từ 5,5 xuống 1, healthy tăng lên 34 và salad lên 23,4 vào năm 2026',
+    series: [ { name:'eat clean', color:C.chili, v:terms[0].v }, { name:'healthy', color:C.turmeric, v:terms[1].v }, { name:'salad', color:C.salad, v:terms[2].v } ],
+    xfmt: (v, long) => v === '2026' ? (long ? '2026 (đến T11)' : '2026*') : v
+  });
+  drawHero.done = true;
+}
+
+/* ================= CH1 ================= */
+const chips = document.getElementById('terms-chips');
+terms.forEach(t => { const b = document.createElement('button'); b.type = 'button'; b.textContent = t.name; b.style.setProperty('--c', t.color); b.setAttribute('aria-pressed', 'true'); b.addEventListener('click', () => { t.on = t.on === false; b.setAttribute('aria-pressed', t.on !== false); drawTerms(); }); chips.appendChild(b); });
+function drawTerms() {
+  lineChart(document.getElementById('terms-chart'), { xs: years, series: terms, label: 'Mức quan tâm theo năm của 5 từ khoá tại TP.HCM, 2021 đến 2026', xfmt: (v, long) => v === '2026' ? (long ? '2026 (đến T11)' : '2026*') : v });
+}
+const mFmt = (m, long) => { const [y, mo] = m.split('-'); return long ? `Tháng ${+mo}/${y}` : `T${+mo}/${y.slice(2)}`; };
+function drawMonthly() {
+  lineChart(document.getElementById('monthly-chart'), { xs: monthly.map(d => d[0]), series: [{ name:'eat clean', color:C.chili, v: monthly.map(d => d[1]) }], max: 100, area: true, xfmt: mFmt, yfmt: (v) => vn(v), label: 'Mức quan tâm theo tháng tới eat clean tại TP.HCM, đỉnh 86 vào tháng 6/2022 rồi giảm còn dưới 20' });
+}
+let cityKey = 'healthy';
+function drawCities() {
+  hbars(document.getElementById('cities-chart'), cities[cityKey].map(([n, v]) => ({ label:n, value:v, color: n === 'TP.HCM' ? C.turmeric : C.grey, tip:[`Chỉ số “${cityKey}”: ${v}/100`] })), { label:`Chỉ số tìm kiếm ${cityKey} theo thành phố` });
+}
+seg('#ch1 .seg', 'k', (k) => { cityKey = k; drawCities(); });
+
+/* ================= CH2 ================= */
+function drawKeywords() {
+  hbars(document.getElementById('keywords-chart'), keywords.map(([k, label, n, cap]) => ({ label, value:n, color: k === 'eat clean' ? C.chili : C.basil, tip:[cap ? 'Ít nhất 200 quán tại TP.HCM' : `${n} quán tại TP.HCM`] })), { label:'Số quán trên ShopeeFood TP.HCM theo từ khoá', fmt: (r) => r.tip[0].startsWith('Ít') ? '200+' : vn(r.value) });
+}
+(function buildWaffle() {
+  const wf = document.getElementById('waffle'); const cells = [];
+  brands.forEach(([n, c, t]) => { for (let i = 0; i < c; i++) cells.push([n, t, c]); });
+  while (cells.length < 157) cells.push(['Quán độc lập', 'indie', 1]);
+  cells.forEach(([n, t, c]) => {
+    const i = document.createElement('i'); i.tabIndex = 0;
+    if (t === 'chain') i.className = 'chain'; else if (t === 'small') i.className = 'small';
+    const lines = t === 'indie' ? ['Chỉ có 1 điểm bán', '124 quán như vậy (79%)'] : [`${c} điểm bán`, `${vn(c / 157 * 100, 1)}% số quán eat clean`];
+    i.addEventListener('pointermove', (e) => showTip(e, n, lines)); i.addEventListener('pointerleave', hideTip);
+    i.addEventListener('focus', () => { const r = i.getBoundingClientRect(); showTip({ clientX:r.right, clientY:r.top }, n, lines); }); i.addEventListener('blur', hideTip);
+    wf.appendChild(i);
+  });
+})();
+
+/* ================= CH3 ================= */
+let dView = 'scatter', dPick = null;
+const gapOf = (d) => d.pop >= 400000 && d.per < 3;
+const groupOf = (d) => d.per >= 12 ? C.chili : d.per >= 5 ? C.turmeric : C.basil;
+function pickDistrict(name) {
+  dPick = name; const d = districts.find(x => x.name === name); const box = document.getElementById('district-detail');
+  box.replaceChildren();
+  const p = document.createElement('div');
+  const b1 = document.createElement('b'); b1.textContent = d.name;
+  p.append(b1, document.createTextNode(`: ${vn(d.pop)} dân, ${d.shops} quán healthy, tức ${vn(d.per, 1)} quán / 100.000 dân.` + (gapOf(d) ? ' Quận đông dân nhưng còn rất ít người bán.' : '')));
+  const t = document.createElement('div'); t.className = 'terms';
+  [['eat clean', d.ec], ['healthy', d.healthy], ['salad', d.salad], ['gạo lứt', d.gaolut]].forEach(([k, v]) => { const s = document.createElement('span'); s.textContent = `${k}: ${v}`; t.appendChild(s); });
+  box.append(p, t); drawDistrict();
+}
+function drawDistrict() {
+  const box = document.getElementById('district-chart');
+  if (dView === 'density' || dView === 'count') {
+    const key = dView === 'density' ? 'per' : 'shops';
+    const rows = [...districts].sort((a, b) => b[key] - a[key]).map(d => ({ label:d.name, value:d[key], color: groupOf(d), tip:[`${vn(d.per, 1)} quán / 100.000 dân`, `${d.shops} quán · ${vn(d.pop)} dân`] }));
+    hbars(box, rows, { label: dView === 'density' ? 'Số quán healthy trên 100.000 dân theo quận' : 'Tổng số quán healthy theo quận', fmt: (r) => key === 'per' ? vn(r.value, 1) : vn(r.value), onPick: (r) => pickDistrict(r.label), selected: dPick });
+    return;
   }
-  document.body.style.overflow = '';
+  const h = 380; const [svg, w] = svgFor(box, h, 'Biểu đồ phân tán: dân số và số quán trên 100.000 dân của 22 quận huyện TP.HCM');
+  const m = { t:16, r:20, b:44, l:46 };
+  const x = lin(0, 1100000, m.l, w - m.r);
+  const ylog = (v) => Math.log10(Math.max(0.3, v));
+  const y = (v) => lin(ylog(0.3), ylog(60), h - m.b, m.t)(ylog(v));
+  // quadrant shading
+  el('rect', { x:x(400000), y:y(3), width:w - m.r - x(400000), height:h - m.b - y(3), fill:'#E6F1EA', rx:8 }, svg);
+  txt(svg, w - m.r - 8, h - m.b - 10, 'Đông dân, ít quán', { 'text-anchor':'end', fill:C.basil, 'font-weight':700, 'font-size':13 });
+  [0.5, 1, 3, 10, 30].forEach(v => { el('line', { x1:m.l, x2:w-m.r, y1:y(v), y2:y(v), stroke:'#E4ECE6' }, svg); txt(svg, m.l - 6, y(v) + 4, vn(v, v < 1 ? 1 : 0), { 'text-anchor':'end' }); });
+  [0, 250000, 500000, 750000, 1000000].forEach(v => txt(svg, x(v), h - m.b + 18, v ? vn(v / 1000) + 'k' : '0', { 'text-anchor':'middle' }));
+  txt(svg, (m.l + w - m.r) / 2, h - 6, 'Dân số (người)', { 'text-anchor':'middle', 'font-weight':600 });
+  const yl = txt(svg, 12, (m.t + h - m.b) / 2, 'Quán / 100.000 dân', { 'text-anchor':'middle', 'font-weight':600, transform:`rotate(-90 12 ${(m.t + h - m.b) / 2})` });
+  const showLabel = new Set(['Quận 1', 'Bình Tân', 'Thủ Đức', 'Quận 12', 'Gò Vấp', 'Bình Thạnh', 'Quận 8', 'Bình Chánh', 'Quận 3', 'Tân Phú', 'Hóc Môn']);
+  districts.filter(d => d.shops > 0).forEach(d => {
+    const cx = x(d.pop), cy = y(d.per), r = 5 + Math.sqrt(d.shops) * 1.6;
+    const g = el('g', { tabindex:0, style:'cursor:pointer' }, svg);
+    el('circle', { cx, cy, r, fill: groupOf(d), 'fill-opacity': dPick && dPick !== d.name ? .35 : .85, stroke: dPick === d.name ? C.ink : '#fff', 'stroke-width': dPick === d.name ? 2.5 : 1.5 }, g);
+    if (showLabel.has(d.name) || dPick === d.name) txt(g, cx + r + 4, cy + 4, d.name, { fill:C.ink, 'font-weight':600 });
+    const lines = [`${vn(d.per, 1)} quán / 100.000 dân`, `${d.shops} quán · ${vn(d.pop)} dân`];
+    g.addEventListener('pointermove', (e) => showTip(e, d.name, lines)); g.addEventListener('pointerleave', hideTip);
+    g.addEventListener('click', () => pickDistrict(d.name)); g.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pickDistrict(d.name); } });
+  });
+  txt(svg, m.l + 8, h - m.b - 10, 'Cần Giờ: 0 quán (không hiển thị)', { 'font-size':11 });
+}
+seg('#ch3 .seg', 'v', (v) => { dView = v; drawDistrict(); });
+
+/* ================= CH4 ================= */
+function drawLadder() {
+  const h = 185; const [svg, w] = svgFor(box('ladder-chart'), h, 'Thang giá bữa ăn healthy: 39.000đ, 50.000 đến 79.000đ, 85.000đ trung vị, 165.000đ poke bowl');
+  const m = { l:24, r:24 }; const x = lin(0, 180000, m.l, w - m.r); const base = 90;
+  const grad = el('linearGradient', { id:'lg', x1:0, x2:1 }, el('defs', {}, svg));
+  el('stop', { offset:'0%', 'stop-color':C.leaf }, grad); el('stop', { offset:'50%', 'stop-color':C.turmeric }, grad); el('stop', { offset:'100%', 'stop-color':C.chili }, grad);
+  el('rect', { x:m.l, y:base - 5, width:w - m.l - m.r, height:10, rx:5, fill:'url(#lg)', opacity:.35 }, svg);
+  [0, 50000, 100000, 150000].forEach(v => txt(svg, x(v), base + 32, v ? vn(v / 1000) + 'k' : '0đ', { 'text-anchor':'middle' }));
+  const narrow = w < 560;
+  ladder.forEach((s, i) => {
+    const g = el('g', { tabindex:0, style:'cursor:pointer' }, svg);
+    if (s.range) el('rect', { x:x(s.range[0]), y:base - 9, width:x(s.range[1]) - x(s.range[0]), height:18, rx:9, fill:s.color, opacity:.55 }, g);
+    el('circle', { cx:x(s.p), cy:base, r:10, fill:s.color, stroke:'#fff', 'stroke-width':3 }, g);
+    const up = i % 2 === 0; const ly = up ? base - 26 : base + 54;
+    const anchor = x(s.p) < 80 ? 'start' : x(s.p) > w - 80 ? 'end' : 'middle';
+    txt(g, x(s.p), ly, (s.range ? '50–79k' : vn(s.p / 1000) + 'k'), { 'text-anchor':anchor, class:'val', 'font-size':14 });
+    if (!narrow) txt(g, x(s.p), ly + (up ? -16 : 16), s.label, { 'text-anchor':anchor, fill:C.soft });
+    const show = (e) => showTip(e, `${s.label}: ${s.range ? '50.000–79.000đ' : money(s.p)}`, [s.note]);
+    g.addEventListener('pointermove', show); g.addEventListener('pointerdown', show); g.addEventListener('pointerleave', hideTip);
+  });
+}
+function box(id) { return document.getElementById(id); }
+function drawPrices() {
+  hbars(box('price-chart'), priceBands.map(([b, n], i) => ({ label:b, value:n, color: i === 1 ? C.turmeric : C.basil, tip:[`${n} món (${vn(n / 101 * 100, 0)}% thực đơn)`] })), { label:'Số món của Green Monkey Saigon theo mức giá', fmt: (r) => `${r.value} món` });
 }
 
+/* ================= CH5 ================= */
+let shareKey = 'vn';
+function drawShares() {
+  const s = shares[shareKey]; const h = 96; const [svg, w] = svgFor(box('share-chart'), h, 'Thị phần giao đồ ăn: ' + s.rows.map(r => `${r[0]} ${r[1]}%`).join(', '));
+  let x0 = 0; const W = w;
+  s.rows.forEach(([n, v, c]) => {
+    const ww = W * v / 100; const g = el('g', {}, svg);
+    el('rect', { x:x0, y:10, width:Math.max(0, ww - 3), height:44, rx:8, fill:c }, g);
+    if (ww > 70) { txt(g, x0 + 12, 38, `${v}%`, { fill:'#fff', 'font-weight':700, 'font-size':16 }); }
+    txt(g, x0 + (ww > 70 ? 12 : 0), 76, n, { fill:C.ink, 'font-weight':600, 'font-size': ww > 70 ? 13 : 11 });
+    g.addEventListener('pointermove', (e) => showTip(e, n, [`${v}% thị phần`])); g.addEventListener('pointerleave', hideTip);
+    x0 += ww;
+  });
+  box('share-note').textContent = s.note;
+}
+seg('#ch5 .seg', 's', (k) => { shareKey = k; drawShares(); });
+function drawRTE() {
+  const h = 200; const [svg, w] = svgFor(box('rte-chart'), h, 'Thị trường đồ ăn chế biến sẵn Việt Nam: 430 triệu USD năm 2024, dự báo 1.276 triệu USD năm 2031');
+  const data = [['2024', 430.41, 'Thực tế'], ['2031', 1276, 'Dự báo']]; const y = lin(0, 1400, h - 30, 14);
+  const bw = Math.min(120, w / 4);
+  data.forEach(([yr, v, k], i) => {
+    const cx = w * (i ? 0.68 : 0.32); const g = el('g', {}, svg);
+    el('rect', { x:cx - bw / 2, y:y(v), width:bw, height:y(0) - y(v), rx:8, fill: i ? C.basil : C.leaf, 'fill-opacity': i ? .85 : 1, 'stroke-dasharray': i ? '6 4' : '', stroke: i ? C.basil : 'none' }, g);
+    txt(g, cx, y(v) - 8, `${vn(v, 0)} tr USD`, { 'text-anchor':'middle', class:'val', 'font-size':14 });
+    txt(g, cx, h - 10, `${yr} (${k})`, { 'text-anchor':'middle' });
+    g.addEventListener('pointermove', (e) => showTip(e, `${yr}: ${vn(v, 0)} triệu USD`, [k === 'Dự báo' ? 'Dự báo của BlueWeave, tăng 16,8%/năm' : 'Ước tính của BlueWeave'])); g.addEventListener('pointerleave', hideTip);
+  });
+  el('path', { d:`M${w * 0.32 + bw / 2 + 8},${y(430) - 4} Q${w / 2},${y(1100)} ${w * 0.68 - bw / 2 - 8},${y(1180)}`, fill:'none', stroke:C.turmeric, 'stroke-width':2.5, 'marker-end':'url(#ar)' }, svg);
+  const mk = el('marker', { id:'ar', markerWidth:8, markerHeight:8, refX:6, refY:4, orient:'auto' }, el('defs', {}, svg)); el('path', { d:'M0,0 L8,4 L0,8 Z', fill:C.turmeric }, mk);
+  txt(svg, w / 2 - 20, y(1000), 'gần ×3', { 'text-anchor':'end', fill:C.turmeric, 'font-weight':700, 'font-size':14 });
+}
 
+/* ================= DRAW ALL ================= */
+function drawAll() { drawHero(); drawTerms(); drawMonthly(); drawCities(); drawKeywords(); drawDistrict(); drawLadder(); drawPrices(); drawShares(); drawRTE(); }
+const go = () => drawAll();
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(go); else go();
+let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(drawAll, 150); });
+window.addEventListener('scroll', hideTip, { passive:true });
+
+/* active chapter in nav */
+const links = [...document.querySelectorAll('.toc a')];
+const io = new IntersectionObserver((es) => { es.forEach(e => { if (e.isIntersecting) links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id)); }); }, { rootMargin:'-40% 0px -55% 0px' });
+document.querySelectorAll('.chapter, .ending').forEach(s => io.observe(s));
+})();
 </script>
 </body>
 </html>
